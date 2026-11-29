@@ -11,6 +11,27 @@
     },
     "items": [
         {
+            "id": "https://hormigue.ar/crudo/",
+            "url": "https://hormigue.ar/crudo/",
+            "title": "Crudo",
+            "summary": "Qué lejos quedó el desfile papal. Al menos tuvimos algunos días de buenos sentimientos y pensamientos bastante potables. Dicen que Dios actúa de maneras misteriosas y, claramente, cada día lo&hellip;",
+            "image": "https://hormigue.ar/media/posts/113/portadapalomafinde.jpeg",
+            "author": {
+                "name": "marce oliveira"
+            },
+            "tags": [
+                   "sindicalismo",
+                   "risa",
+                   "plastas",
+                   "movimiento",
+                   "literatura",
+                   "democracia",
+                   "comunicación"
+            ],
+            "date_published": "2026-11-27T20:28:00-03:00",
+            "date_modified": "2026-11-28T21:05:05-03:00"
+        },
+        {
             "id": "https://hormigue.ar/recursos-y-humanos/",
             "url": "https://hormigue.ar/recursos-y-humanos/",
             "title": "Lxs concursantes",
@@ -206,28 +227,6 @@
             ],
             "date_published": "2026-10-03T08:12:00-03:00",
             "date_modified": "2026-10-24T18:01:13-03:00"
-        },
-        {
-            "id": "https://hormigue.ar/primavera-flan/",
-            "url": "https://hormigue.ar/primavera-flan/",
-            "title": "Primavera flan",
-            "summary": "Casi a fines de 2025, el periodista Franco Torchia expresó en tevé que la movilización universitaria no daba la talla. Lo dijo con cierta sutileza, pero lo que me pichó&hellip;",
-            "image": "https://hormigue.ar/media/posts/101/primaveraflan-hormiguear.png",
-            "author": {
-                "name": "marce oliveira"
-            },
-            "tags": [
-                   "sindicalismo",
-                   "pose",
-                   "plastas",
-                   "paro activo",
-                   "oficialismo permanente",
-                   "comunicación",
-                   "canicheo",
-                   "Ley de Financiamiento"
-            ],
-            "date_published": "2026-09-30T21:55:00-03:00",
-            "date_modified": "2026-11-23T05:55:55-03:00"
         }
     ]
 }

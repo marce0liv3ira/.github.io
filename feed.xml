@@ -3,12 +3,37 @@
     <title>HORMIGUEAR</title>
     <link href="https://hormigue.ar/feed.xml" rel="self" />
     <link href="https://hormigue.ar" />
-    <updated>2026-11-23T05:55:55-03:00</updated>
+    <updated>2026-11-28T21:05:05-03:00</updated>
     <author>
         <name>marce oliveira</name>
     </author>
     <id>https://hormigue.ar</id>
 
+    <entry>
+        <title>Crudo</title>
+        <author>
+            <name>marce oliveira</name>
+        </author>
+        <link href="https://hormigue.ar/crudo/"/>
+        <id>https://hormigue.ar/crudo/</id>
+        <media:content url="https://hormigue.ar/media/posts/113/portadapalomafinde.jpeg" medium="image" />
+            <category term="sindicalismo"/>
+            <category term="risa"/>
+            <category term="plastas"/>
+            <category term="movimiento"/>
+            <category term="literatura"/>
+            <category term="democracia"/>
+            <category term="comunicación"/>
+
+        <updated>2026-11-27T20:28:00-03:00</updated>
+            <summary type="html">
+                <![CDATA[
+                        <img src="https://hormigue.ar/media/posts/113/portadapalomafinde.jpeg" alt="" />
+                    Qué lejos quedó el desfile papal. Al menos tuvimos algunos días de buenos sentimientos y pensamientos bastante potables. Dicen que Dios actúa de maneras misteriosas y, claramente, cada día lo&hellip;
+                ]]>
+            </summary>
+        <content></content>
+    </entry>
     <entry>
         <title>Lxs concursantes</title>
         <author>
@@ -238,32 +263,6 @@
                 <![CDATA[
                         <img src="https://hormigue.ar/media/posts/102/portada.jpg" alt="" />
                     El encuentro se realizó por Zoom y reunió entre 65 y 97 conexiones nodocentes de la Universidad Nacional del Alto Uruguay y la Universidad Nacional de Misiones. Duró dos horas&hellip;
-                ]]>
-            </summary>
-        <content></content>
-    </entry>
-    <entry>
-        <title>Primavera flan</title>
-        <author>
-            <name>marce oliveira</name>
-        </author>
-        <link href="https://hormigue.ar/primavera-flan/"/>
-        <id>https://hormigue.ar/primavera-flan/</id>
-        <media:content url="https://hormigue.ar/media/posts/101/primaveraflan-hormiguear.png" medium="image" />
-            <category term="sindicalismo"/>
-            <category term="pose"/>
-            <category term="plastas"/>
-            <category term="paro activo"/>
-            <category term="oficialismo permanente"/>
-            <category term="comunicación"/>
-            <category term="canicheo"/>
-            <category term="Ley de Financiamiento"/>
-
-        <updated>2026-09-30T21:55:00-03:00</updated>
-            <summary type="html">
-                <![CDATA[
-                        <img src="https://hormigue.ar/media/posts/101/primaveraflan-hormiguear.png" alt="" />
-                    Casi a fines de 2025, el periodista Franco Torchia expresó en tevé que la movilización universitaria no daba la talla. Lo dijo con cierta sutileza, pero lo que me pichó&hellip;
                 ]]>
             </summary>
         <content></content>
