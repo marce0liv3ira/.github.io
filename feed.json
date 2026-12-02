@@ -11,6 +11,32 @@
     },
     "items": [
         {
+            "id": "https://hormigue.ar/karina-de-que/",
+            "url": "https://hormigue.ar/karina-de-que/",
+            "title": "Karina de qué",
+            "summary": "Un porcentaje es una fracción de algo. Alícuota es el porcentaje; base, la plata sobre la que se aplica. «Todos aportamos el 3%» suena justo hasta que alguien pregunta: el&hellip;",
+            "image": "https://hormigue.ar/media/posts/114/cuc.png",
+            "author": {
+                "name": "marce oliveira"
+            },
+            "tags": [
+                   "sindicalismo",
+                   "salario",
+                   "recursos",
+                   "plastas",
+                   "oficialismo permanente",
+                   "mersada",
+                   "laboral",
+                   "democracia",
+                   "blendi U",
+                   "adornideada",
+                   "Smaunam",
+                   "Ley de Financiamiento"
+            ],
+            "date_published": "2026-11-29T21:47:00-03:00",
+            "date_modified": "2026-12-02T16:09:00-03:00"
+        },
+        {
             "id": "https://hormigue.ar/crudo/",
             "url": "https://hormigue.ar/crudo/",
             "title": "Crudo",
@@ -207,26 +233,6 @@
             ],
             "date_published": "2026-10-10T21:54:00-03:00",
             "date_modified": "2026-10-20T05:44:28-03:00"
-        },
-        {
-            "id": "https://hormigue.ar/capacidad/",
-            "url": "https://hormigue.ar/capacidad/",
-            "title": "Capacidad",
-            "summary": "El encuentro se realizó por Zoom y reunió entre 65 y 97 conexiones nodocentes de la Universidad Nacional del Alto Uruguay y la Universidad Nacional de Misiones. Duró dos horas&hellip;",
-            "image": "https://hormigue.ar/media/posts/102/portada.jpg",
-            "author": {
-                "name": "marce oliveira"
-            },
-            "tags": [
-                   "sindicalismo",
-                   "pose",
-                   "plastas",
-                   "laboral",
-                   "democracia",
-                   "comunicación"
-            ],
-            "date_published": "2026-10-03T08:12:00-03:00",
-            "date_modified": "2026-10-24T18:01:13-03:00"
         }
     ]
 }

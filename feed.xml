@@ -3,12 +3,42 @@
     <title>HORMIGUEAR</title>
     <link href="https://hormigue.ar/feed.xml" rel="self" />
     <link href="https://hormigue.ar" />
-    <updated>2026-11-28T21:05:05-03:00</updated>
+    <updated>2026-12-02T16:09:00-03:00</updated>
     <author>
         <name>marce oliveira</name>
     </author>
     <id>https://hormigue.ar</id>
 
+    <entry>
+        <title>Karina de qué</title>
+        <author>
+            <name>marce oliveira</name>
+        </author>
+        <link href="https://hormigue.ar/karina-de-que/"/>
+        <id>https://hormigue.ar/karina-de-que/</id>
+        <media:content url="https://hormigue.ar/media/posts/114/cuc.png" medium="image" />
+            <category term="sindicalismo"/>
+            <category term="salario"/>
+            <category term="recursos"/>
+            <category term="plastas"/>
+            <category term="oficialismo permanente"/>
+            <category term="mersada"/>
+            <category term="laboral"/>
+            <category term="democracia"/>
+            <category term="blendi U"/>
+            <category term="adornideada"/>
+            <category term="Smaunam"/>
+            <category term="Ley de Financiamiento"/>
+
+        <updated>2026-11-29T21:47:00-03:00</updated>
+            <summary type="html">
+                <![CDATA[
+                        <img src="https://hormigue.ar/media/posts/114/cuc.png" alt="Convergencia, Unidad y Compromiso - Universidad Nacional de Misiones" />
+                    Un porcentaje es una fracción de algo. Alícuota es el porcentaje; base, la plata sobre la que se aplica. «Todos aportamos el 3%» suena justo hasta que alguien pregunta: el&hellip;
+                ]]>
+            </summary>
+        <content></content>
+    </entry>
     <entry>
         <title>Crudo</title>
         <author>
@@ -239,30 +269,6 @@
                 <![CDATA[
                         <img src="https://hormigue.ar/media/posts/104/portadasaludsopor-hormiguear.jpg" alt="" />
                     El 7 de octubre a las 9 h, en la Facultad de Humanidades y Ciencias Sociales, se organizó una reunión informativa, restringida a esa unidad académica, para revisar uno de&hellip;
-                ]]>
-            </summary>
-        <content></content>
-    </entry>
-    <entry>
-        <title>Capacidad</title>
-        <author>
-            <name>marce oliveira</name>
-        </author>
-        <link href="https://hormigue.ar/capacidad/"/>
-        <id>https://hormigue.ar/capacidad/</id>
-        <media:content url="https://hormigue.ar/media/posts/102/portada.jpg" medium="image" />
-            <category term="sindicalismo"/>
-            <category term="pose"/>
-            <category term="plastas"/>
-            <category term="laboral"/>
-            <category term="democracia"/>
-            <category term="comunicación"/>
-
-        <updated>2026-10-03T08:12:00-03:00</updated>
-            <summary type="html">
-                <![CDATA[
-                        <img src="https://hormigue.ar/media/posts/102/portada.jpg" alt="" />
-                    El encuentro se realizó por Zoom y reunió entre 65 y 97 conexiones nodocentes de la Universidad Nacional del Alto Uruguay y la Universidad Nacional de Misiones. Duró dos horas&hellip;
                 ]]>
             </summary>
         <content></content>
