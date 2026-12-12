@@ -3,12 +3,37 @@
     <title>HORMIGUEAR</title>
     <link href="https://hormigue.ar/feed.xml" rel="self" />
     <link href="https://hormigue.ar" />
-    <updated>2026-12-10T04:48:16-03:00</updated>
+    <updated>2026-12-12T16:58:23-03:00</updated>
     <author>
         <name>marce oliveira</name>
     </author>
     <id>https://hormigue.ar</id>
 
+    <entry>
+        <title>Habla</title>
+        <author>
+            <name>marce oliveira</name>
+        </author>
+        <link href="https://hormigue.ar/habla/"/>
+        <id>https://hormigue.ar/habla/</id>
+        <media:content url="https://hormigue.ar/media/posts/115/caniches.jpg" medium="image" />
+            <category term="sindicalismo"/>
+            <category term="oficialismo permanente"/>
+            <category term="libros"/>
+            <category term="laboral"/>
+            <category term="democracia"/>
+            <category term="comunicación"/>
+            <category term="asamblea"/>
+
+        <updated>2026-12-12T12:01:47-03:00</updated>
+            <summary type="html">
+                <![CDATA[
+                        <img src="https://hormigue.ar/media/posts/115/caniches.jpg" alt="Perrito cabezón afirmativo para tablero de vehículo." />
+                    Anteayer se conmemoró el Día de la Restauración de la Democracia. Hablamos de restauración porque la última dictadura interrumpió los mecanismos democráticos y desplegó un plan sistemático de terror para&hellip;
+                ]]>
+            </summary>
+        <content></content>
+    </entry>
     <entry>
         <title>Karina de qué</title>
         <author>
@@ -245,30 +270,6 @@
                 <![CDATA[
                         <img src="https://hormigue.ar/media/posts/105/portadalaquintatambien-hormiguear.jpg" alt="" />
                     Ahora que pasó la Quinta Marcha Nacional Universitaria y estamos más tranquilos, menos sensibles, podemos hacer preguntas. Comienzo yo: ¿No les parece inquietante que la expresión política más potente del&hellip;
-                ]]>
-            </summary>
-        <content></content>
-    </entry>
-    <entry>
-        <title>Salud, dinero y sopor</title>
-        <author>
-            <name>marce oliveira</name>
-        </author>
-        <link href="https://hormigue.ar/salud-dinero-y-sopor/"/>
-        <id>https://hormigue.ar/salud-dinero-y-sopor/</id>
-        <media:content url="https://hormigue.ar/media/posts/104/portadasaludsopor-hormiguear.jpg" medium="image" />
-            <category term="pose"/>
-            <category term="plastas"/>
-            <category term="ombliguismo"/>
-            <category term="laboral"/>
-            <category term="blendi U"/>
-            <category term="Smaunam"/>
-
-        <updated>2026-10-10T21:54:00-03:00</updated>
-            <summary type="html">
-                <![CDATA[
-                        <img src="https://hormigue.ar/media/posts/104/portadasaludsopor-hormiguear.jpg" alt="" />
-                    El 7 de octubre a las 9 h, en la Facultad de Humanidades y Ciencias Sociales, se organizó una reunión informativa, restringida a esa unidad académica, para revisar uno de&hellip;
                 ]]>
             </summary>
         <content></content>

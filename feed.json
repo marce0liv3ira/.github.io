@@ -11,6 +11,27 @@
     },
     "items": [
         {
+            "id": "https://hormigue.ar/habla/",
+            "url": "https://hormigue.ar/habla/",
+            "title": "Habla",
+            "summary": "Anteayer se conmemoró el Día de la Restauración de la Democracia. Hablamos de restauración porque la última dictadura interrumpió los mecanismos democráticos y desplegó un plan sistemático de terror para&hellip;",
+            "image": "https://hormigue.ar/media/posts/115/caniches.jpg",
+            "author": {
+                "name": "marce oliveira"
+            },
+            "tags": [
+                   "sindicalismo",
+                   "oficialismo permanente",
+                   "libros",
+                   "laboral",
+                   "democracia",
+                   "comunicación",
+                   "asamblea"
+            ],
+            "date_published": "2026-12-12T12:01:47-03:00",
+            "date_modified": "2026-12-12T16:58:23-03:00"
+        },
+        {
             "id": "https://hormigue.ar/karina-de-que/",
             "url": "https://hormigue.ar/karina-de-que/",
             "title": "Karina de qué",
@@ -170,7 +191,7 @@
                    "Ley de Financiamiento"
             ],
             "date_published": "2026-10-27T23:37:00-03:00",
-            "date_modified": "2026-11-23T05:48:14-03:00"
+            "date_modified": "2026-12-12T07:02:24-03:00"
         },
         {
             "id": "https://hormigue.ar/la-quinta-y-el-colageno/",
@@ -213,26 +234,6 @@
             ],
             "date_published": "2026-10-16T22:05:00-03:00",
             "date_modified": "2026-10-28T08:06:53-03:00"
-        },
-        {
-            "id": "https://hormigue.ar/salud-dinero-y-sopor/",
-            "url": "https://hormigue.ar/salud-dinero-y-sopor/",
-            "title": "Salud, dinero y sopor",
-            "summary": "El 7 de octubre a las 9 h, en la Facultad de Humanidades y Ciencias Sociales, se organizó una reunión informativa, restringida a esa unidad académica, para revisar uno de&hellip;",
-            "image": "https://hormigue.ar/media/posts/104/portadasaludsopor-hormiguear.jpg",
-            "author": {
-                "name": "marce oliveira"
-            },
-            "tags": [
-                   "pose",
-                   "plastas",
-                   "ombliguismo",
-                   "laboral",
-                   "blendi U",
-                   "Smaunam"
-            ],
-            "date_published": "2026-10-10T21:54:00-03:00",
-            "date_modified": "2026-10-20T05:44:28-03:00"
         }
     ]
 }
