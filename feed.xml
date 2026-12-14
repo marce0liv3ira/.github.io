@@ -3,12 +3,40 @@
     <title>HORMIGUEAR</title>
     <link href="https://hormigue.ar/feed.xml" rel="self" />
     <link href="https://hormigue.ar" />
-    <updated>2026-12-13T09:16:44-03:00</updated>
+    <updated>2026-12-13T22:43:16-03:00</updated>
     <author>
         <name>marce oliveira</name>
     </author>
     <id>https://hormigue.ar</id>
 
+    <entry>
+        <title>Con y CIN Ley</title>
+        <author>
+            <name>marce oliveira</name>
+        </author>
+        <link href="https://hormigue.ar/con-y-cin-ley/"/>
+        <id>https://hormigue.ar/con-y-cin-ley/</id>
+        <media:content url="https://hormigue.ar/media/posts/116/la-caja-universidad-publica-2027.avif" medium="image" />
+            <category term="sindicalismo"/>
+            <category term="salario"/>
+            <category term="recursos"/>
+            <category term="pose"/>
+            <category term="plastas"/>
+            <category term="oficialismo permanente"/>
+            <category term="laboral"/>
+            <category term="democracia"/>
+            <category term="blendi U"/>
+            <category term="Ley de Financiamiento"/>
+
+        <updated>2026-12-13T20:06:19-03:00</updated>
+            <summary type="html">
+                <![CDATA[
+                        <img src="https://hormigue.ar/media/posts/116/la-caja-universidad-publica-2027.avif" alt="" />
+                    Nunca está de más una caracterización, balance o breve análisis, pero, a esta altura, no hay que asociarlo a la movilización: pensar que la pasividad es un problema de caracterización&hellip;
+                ]]>
+            </summary>
+        <content></content>
+    </entry>
     <entry>
         <title>Habla</title>
         <author>
@@ -244,32 +272,6 @@
                 <![CDATA[
                         <img src="https://hormigue.ar/media/posts/106/colageno-hormiguear-2.jpg" alt="" />
                     Poco se encuentra sobre los discursos de las dirigencias universitarias durante el acto del 15 de octubre, al cierre de la Quinta Marcha Nacional Universitaria. Las malas lenguas dicen que no&hellip;
-                ]]>
-            </summary>
-        <content></content>
-    </entry>
-    <entry>
-        <title>La Quinta también</title>
-        <author>
-            <name>marce oliveira</name>
-        </author>
-        <link href="https://hormigue.ar/la-quinta-tambien/"/>
-        <id>https://hormigue.ar/la-quinta-tambien/</id>
-        <media:content url="https://hormigue.ar/media/posts/105/portadalaquintatambien-hormiguear.jpg" medium="image" />
-            <category term="pose"/>
-            <category term="plastas"/>
-            <category term="ombliguismo"/>
-            <category term="ocio"/>
-            <category term="movimiento"/>
-            <category term="libros"/>
-            <category term="democracia"/>
-            <category term="comunicación"/>
-
-        <updated>2026-10-16T22:05:00-03:00</updated>
-            <summary type="html">
-                <![CDATA[
-                        <img src="https://hormigue.ar/media/posts/105/portadalaquintatambien-hormiguear.jpg" alt="" />
-                    Ahora que pasó la Quinta Marcha Nacional Universitaria y estamos más tranquilos, menos sensibles, podemos hacer preguntas. Comienzo yo: ¿No les parece inquietante que la expresión política más potente del&hellip;
                 ]]>
             </summary>
         <content></content>
