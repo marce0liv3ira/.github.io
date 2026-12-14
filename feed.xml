@@ -3,12 +3,39 @@
     <title>HORMIGUEAR</title>
     <link href="https://hormigue.ar/feed.xml" rel="self" />
     <link href="https://hormigue.ar" />
-    <updated>2026-12-14T05:57:54-03:00</updated>
+    <updated>2026-12-14T08:54:17-03:00</updated>
     <author>
         <name>marce oliveira</name>
     </author>
     <id>https://hormigue.ar</id>
 
+    <entry>
+        <title>Extra smaunam</title>
+        <author>
+            <name>marce oliveira</name>
+        </author>
+        <link href="https://hormigue.ar/extra-smaunam/"/>
+        <id>https://hormigue.ar/extra-smaunam/</id>
+        <media:content url="https://hormigue.ar/media/posts/117/Ups-Error-de-Formula-Retro.png" medium="image" />
+            <category term="salario"/>
+            <category term="recursos"/>
+            <category term="oficialismo permanente"/>
+            <category term="laboral"/>
+            <category term="democracia"/>
+            <category term="comunicación"/>
+            <category term="canicheo"/>
+            <category term="blendi U"/>
+            <category term="Smaunam"/>
+
+        <updated>2026-12-14T07:41:58-03:00</updated>
+            <summary type="html">
+                <![CDATA[
+                        <img src="https://hormigue.ar/media/posts/117/Ups-Error-de-Formula-Retro.png" alt="Errores navideños de la UNaM" />
+                    La encuesta reúne 50 respuestas de afiliados de UDUM alcanzados por el código 521, con quitas que van desde un piso de $7.400 hasta un techo de $200.000. Más allá&hellip;
+                ]]>
+            </summary>
+        <content></content>
+    </entry>
     <entry>
         <title>Con y CIN Ley</title>
         <author>
@@ -246,30 +273,6 @@
                 <![CDATA[
                         <img src="https://hormigue.ar/media/posts/107/tranca-hormiguear.png" alt="" />
                     En la conferencia del 13 de octubre, las conducciones gremiales recuperaron protagonismo y lograron mostrar, mediante ejemplos concretos de la UNaM, el perjuicio que las políticas nacionales ocasionan a las&hellip;
-                ]]>
-            </summary>
-        <content></content>
-    </entry>
-    <entry>
-        <title>La Quinta y el colágeno</title>
-        <author>
-            <name>marce oliveira</name>
-        </author>
-        <link href="https://hormigue.ar/la-quinta-y-el-colageno/"/>
-        <id>https://hormigue.ar/la-quinta-y-el-colageno/</id>
-        <media:content url="https://hormigue.ar/media/posts/106/colageno-hormiguear-2.jpg" medium="image" />
-            <category term="pose"/>
-            <category term="plastas"/>
-            <category term="ombliguismo"/>
-            <category term="movimiento"/>
-            <category term="democracia"/>
-            <category term="asamblea"/>
-
-        <updated>2026-10-18T17:04:00-03:00</updated>
-            <summary type="html">
-                <![CDATA[
-                        <img src="https://hormigue.ar/media/posts/106/colageno-hormiguear-2.jpg" alt="" />
-                    Poco se encuentra sobre los discursos de las dirigencias universitarias durante el acto del 15 de octubre, al cierre de la Quinta Marcha Nacional Universitaria. Las malas lenguas dicen que no&hellip;
                 ]]>
             </summary>
         <content></content>

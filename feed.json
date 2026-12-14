@@ -11,6 +11,29 @@
     },
     "items": [
         {
+            "id": "https://hormigue.ar/extra-smaunam/",
+            "url": "https://hormigue.ar/extra-smaunam/",
+            "title": "Extra smaunam",
+            "summary": "La encuesta reúne 50 respuestas de afiliados de UDUM alcanzados por el código 521, con quitas que van desde un piso de $7.400 hasta un techo de $200.000. Más allá&hellip;",
+            "image": "https://hormigue.ar/media/posts/117/Ups-Error-de-Formula-Retro.png",
+            "author": {
+                "name": "marce oliveira"
+            },
+            "tags": [
+                   "salario",
+                   "recursos",
+                   "oficialismo permanente",
+                   "laboral",
+                   "democracia",
+                   "comunicación",
+                   "canicheo",
+                   "blendi U",
+                   "Smaunam"
+            ],
+            "date_published": "2026-12-14T07:41:58-03:00",
+            "date_modified": "2026-12-14T08:54:17-03:00"
+        },
+        {
             "id": "https://hormigue.ar/con-y-cin-ley/",
             "url": "https://hormigue.ar/con-y-cin-ley/",
             "title": "Con y CIN Ley",
@@ -30,7 +53,7 @@
                    "Ley de Financiamiento"
             ],
             "date_published": "2026-12-13T20:06:19-03:00",
-            "date_modified": "2026-12-14T05:57:54-03:00"
+            "date_modified": "2026-12-14T06:22:05-03:00"
         },
         {
             "id": "https://hormigue.ar/habla/",
@@ -214,26 +237,6 @@
             ],
             "date_published": "2026-10-27T23:37:00-03:00",
             "date_modified": "2026-12-12T07:02:24-03:00"
-        },
-        {
-            "id": "https://hormigue.ar/la-quinta-y-el-colageno/",
-            "url": "https://hormigue.ar/la-quinta-y-el-colageno/",
-            "title": "La Quinta y el colágeno",
-            "summary": "Poco se encuentra sobre los discursos de las dirigencias universitarias durante el acto del 15 de octubre, al cierre de la Quinta Marcha Nacional Universitaria. Las malas lenguas dicen que no&hellip;",
-            "image": "https://hormigue.ar/media/posts/106/colageno-hormiguear-2.jpg",
-            "author": {
-                "name": "marce oliveira"
-            },
-            "tags": [
-                   "pose",
-                   "plastas",
-                   "ombliguismo",
-                   "movimiento",
-                   "democracia",
-                   "asamblea"
-            ],
-            "date_published": "2026-10-18T17:04:00-03:00",
-            "date_modified": "2026-11-19T15:00:12-03:00"
         }
     ]
 }
