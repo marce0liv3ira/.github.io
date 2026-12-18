@@ -273,7 +273,7 @@
 @media print {
   #marca-impresion { display:flex !important; position:fixed; left:0; right:0; bottom:0; z-index:2147483647; align-items:center; gap:10px; padding:5px 12px; background:#A30000 !important; color:#fff !important; font:700 9pt 'Inter',Arial,sans-serif; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   #marca-impresion img { height:24px; width:auto; }
-}</style><script>/* D. DIVULGACIÓN: menú propio sobre cualquier imagen + marca de impresión */
+}</style><script>/* D. DIVULGACIÓN: menú propio sobre cualquier imagen + menú de texto seleccionado + marca de impresión */
 (function() {
     const LOGO = 'https://hormigue.ar/media/website/logo-hormi-new-2-Personalizado-hormiguear.webp';
     const MARCA_EN_PANTALLA = false;   // true = sello discreto fijo, visible también en capturas
@@ -290,6 +290,41 @@
         i.onerror = no;
         i.src = src;
     });
+
+    /* Copia un texto cualquiera (con respaldo para navegadores viejos) */
+    function copiarTexto(s) {
+        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(s);
+        return new Promise((ok, no) => {
+            const ta = document.createElement('textarea');
+            ta.value = s;
+            ta.style.cssText = 'position:fixed; top:0; left:0; opacity:0;';
+            document.body.appendChild(ta);
+            ta.select();
+            let bien = false;
+            try { bien = document.execCommand('copy'); } catch (_) {}
+            ta.remove();
+            bien ? ok() : no();
+        });
+    }
+
+    /* Enlace al texto destacado (#:~:text=). Si es largo usa inicio,fin */
+    const codificar = s => encodeURIComponent(s).replace(/-/g, '%2D');
+    function enlaceTexto(txt) {
+        const base = location.origin + location.pathname + location.search;
+        let frag;
+        if (txt.length > 300) {
+            const p = txt.split(' ');
+            frag = codificar(p.slice(0, 5).join(' ')) + ',' + codificar(p.slice(-5).join(' '));
+        } else {
+            frag = codificar(txt);
+        }
+        return base + '#:~:text=' + frag;
+    }
+
+    function posicionar(e) {
+        menu.style.left = Math.max(8, Math.min(e.clientX, innerWidth - menu.offsetWidth - 8)) + 'px';
+        menu.style.top = Math.max(8, Math.min(e.clientY, innerHeight - menu.offsetHeight - 8)) + 'px';
+    }
 
     async function descargar(img, boton) {
         try {
@@ -338,10 +373,60 @@
         }
     }
 
+    /* Menú de texto seleccionado: devuelve true si lo mostró */
+    function menuTexto(e) {
+        if (e.shiftKey) return false;
+        const t = e.target;
+        if (!t || !t.closest || t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"], #menu-hormiga')) return false;
+        const sel = window.getSelection && window.getSelection();
+        const txt = sel ? sel.toString().replace(/\s+/g, ' ').trim() : '';
+        if (!txt) return false;
+        try { if (!sel.containsNode(t, true)) return false; } catch (_) {}
+
+        e.preventDefault();
+        menu = document.createElement('div');
+        menu.id = 'menu-hormiga';
+        menu.innerHTML =
+            '<button type="button" data-a="c">⧉ Copiar</button>' +
+            '<button type="button" data-a="l">🔗 Copiar enlace al texto</button>' +
+            '<button type="button" data-a="g">🔍 Buscar en Google</button>' +
+            '<button type="button" data-a="t">🌐 Traducir selección</button>';
+        // Evita que tocar el menú deseleccione el texto
+        menu.addEventListener('mousedown', ev => ev.preventDefault());
+        menu.addEventListener('click', ev => {
+            const b = ev.target.closest('button');
+            if (!b) return;
+            const corto = encodeURIComponent(txt.slice(0, 500));
+            const hecho = () => { b.textContent = '¡Copiado!'; setTimeout(cerrar, 700); };
+            switch (b.dataset.a) {
+                case 'c': {
+                    let ok = false;
+                    try { ok = document.execCommand('copy'); } catch (_) {}
+                    (ok ? Promise.resolve() : copiarEnlace()).then(hecho).catch(cerrar);
+                    break;
+                }
+                case 'l':
+                    copiarTexto(enlaceTexto(txt)).then(hecho).catch(cerrar);
+                    break;
+                case 'g':
+                    window.open('https://www.google.com/search?q=' + corto, '_blank', 'noopener,noreferrer');
+                    cerrar();
+                    break;
+                case 't':
+                    window.open('https://translate.google.com/?sl=auto&tl=es&op=translate&text=' + corto, '_blank', 'noopener,noreferrer');
+                    cerrar();
+                    break;
+            }
+        });
+        document.body.appendChild(menu);
+        posicionar(e);
+        return true;
+    }
+
     document.addEventListener('contextmenu', e => {
         cerrar();
         const img = e.target.closest && e.target.closest('img');
-        if (!img || e.shiftKey || img.closest('#menu-hormiga')) return;
+        if (!img || e.shiftKey || img.closest('#menu-hormiga')) { menuTexto(e); return; }
         const src = img.currentSrc || img.src;
         if (/\.gif($|\?)/i.test(src) || (img.naturalWidth && img.naturalWidth < LADO_MINIMO)) return;
         e.preventDefault();
@@ -355,8 +440,7 @@
             else copiarEnlace().then(() => { b.textContent = '¡Copiado!'; });
         });
         document.body.appendChild(menu);
-        menu.style.left = Math.max(8, Math.min(e.clientX, innerWidth - menu.offsetWidth - 8)) + 'px';
-        menu.style.top = Math.max(8, Math.min(e.clientY, innerHeight - menu.offsetHeight - 8)) + 'px';
+        posicionar(e);
     });
     document.addEventListener('click', e => { if (menu && !menu.contains(e.target)) cerrar(); });
     window.addEventListener('keyup', e => { if (e.key === 'Escape') cerrar(); });
