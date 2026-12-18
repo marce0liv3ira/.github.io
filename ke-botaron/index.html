@@ -410,7 +410,7 @@
             c.fillStyle = '#FFFFFF';
             c.font = '700 ' + Math.round(alto * 0.42) + 'px Almarai, Arial, sans-serif';
             c.textBaseline = 'middle';
-            c.fillText('Hormiguear · ' + location.host + location.pathname, x, y + alto / 2, w - x - pad);
+            c.fillText('Hormiguear ● https://' + location.host + location.pathname, x, y + alto / 2, w - x - pad);
 
             const blob = await new Promise(r => lienzo.toBlob(r, 'image/jpeg', 0.92));
             if (!blob) throw new Error('sin blob');
