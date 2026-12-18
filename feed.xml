@@ -3,12 +3,41 @@
     <title>HORMIGUEAR</title>
     <link href="https://hormigue.ar/feed.xml" rel="self" />
     <link href="https://hormigue.ar" />
-    <updated>2026-12-15T15:45:56-03:00</updated>
+    <updated>2026-12-17T21:10:59-03:00</updated>
     <author>
         <name>marce oliveira</name>
     </author>
     <id>https://hormigue.ar</id>
 
+    <entry>
+        <title>Vinagreta</title>
+        <author>
+            <name>marce oliveira</name>
+        </author>
+        <link href="https://hormigue.ar/vinagreta/"/>
+        <id>https://hormigue.ar/vinagreta/</id>
+        <media:content url="https://hormigue.ar/media/posts/118/vinagreta.webp" medium="image" />
+            <category term="sindicalismo"/>
+            <category term="salario"/>
+            <category term="recursos"/>
+            <category term="plastas"/>
+            <category term="paro activo"/>
+            <category term="oficialismo permanente"/>
+            <category term="laboral"/>
+            <category term="democracia"/>
+            <category term="blendi U"/>
+            <category term="Smaunam"/>
+            <category term="Ley de Financiamiento"/>
+
+        <updated>2026-12-17T20:53:38-03:00</updated>
+            <summary type="html">
+                <![CDATA[
+                        <img src="https://hormigue.ar/media/posts/118/vinagreta.webp" alt="" />
+                    Dicen las buenas lenguas que ya se prepara la liquidación del aguinaldo en la UNaM. Digo buenas porque ninguna lengua sería tan cruel como para jugar así con nuestros sentimientos&hellip;
+                ]]>
+            </summary>
+        <content></content>
+    </entry>
     <entry>
         <title>Extra Smaunam</title>
         <author>
@@ -246,33 +275,6 @@
                 <![CDATA[
                         <img src="https://hormigue.ar/media/posts/108/portaesacosa.png" alt="" />
                     El Manual de organización y funciones del Smaunam está disponible para descarga en el visor de documentos al final de esta página. Pronto también estará entre los demás archivos en&hellip;
-                ]]>
-            </summary>
-        <content></content>
-    </entry>
-    <entry>
-        <title>La Quinta tranqui</title>
-        <author>
-            <name>marce oliveira</name>
-        </author>
-        <link href="https://hormigue.ar/la-quinta-tranqui/"/>
-        <id>https://hormigue.ar/la-quinta-tranqui/</id>
-        <media:content url="https://hormigue.ar/media/posts/107/tranca-hormiguear.png" medium="image" />
-            <category term="sindicalismo"/>
-            <category term="salario"/>
-            <category term="plastas"/>
-            <category term="paro activo"/>
-            <category term="ombliguismo"/>
-            <category term="oficialismo permanente"/>
-            <category term="movimiento"/>
-            <category term="democracia"/>
-            <category term="Ley de Financiamiento"/>
-
-        <updated>2026-10-27T23:37:00-03:00</updated>
-            <summary type="html">
-                <![CDATA[
-                        <img src="https://hormigue.ar/media/posts/107/tranca-hormiguear.png" alt="" />
-                    En la conferencia del 13 de octubre, las conducciones gremiales recuperaron protagonismo y lograron mostrar, mediante ejemplos concretos de la UNaM, el perjuicio que las políticas nacionales ocasionan a las&hellip;
                 ]]>
             </summary>
         <content></content>

@@ -11,6 +11,31 @@
     },
     "items": [
         {
+            "id": "https://hormigue.ar/vinagreta/",
+            "url": "https://hormigue.ar/vinagreta/",
+            "title": "Vinagreta",
+            "summary": "Dicen las buenas lenguas que ya se prepara la liquidación del aguinaldo en la UNaM. Digo buenas porque ninguna lengua sería tan cruel como para jugar así con nuestros sentimientos&hellip;",
+            "image": "https://hormigue.ar/media/posts/118/vinagreta.webp",
+            "author": {
+                "name": "marce oliveira"
+            },
+            "tags": [
+                   "sindicalismo",
+                   "salario",
+                   "recursos",
+                   "plastas",
+                   "paro activo",
+                   "oficialismo permanente",
+                   "laboral",
+                   "democracia",
+                   "blendi U",
+                   "Smaunam",
+                   "Ley de Financiamiento"
+            ],
+            "date_published": "2026-12-17T20:53:38-03:00",
+            "date_modified": "2026-12-17T21:10:59-03:00"
+        },
+        {
             "id": "https://hormigue.ar/extra-smaunam/",
             "url": "https://hormigue.ar/extra-smaunam/",
             "title": "Extra Smaunam",
@@ -214,29 +239,6 @@
             ],
             "date_published": "2026-10-28T23:08:03-03:00",
             "date_modified": "2026-10-30T15:32:43-03:00"
-        },
-        {
-            "id": "https://hormigue.ar/la-quinta-tranqui/",
-            "url": "https://hormigue.ar/la-quinta-tranqui/",
-            "title": "La Quinta tranqui",
-            "summary": "En la conferencia del 13 de octubre, las conducciones gremiales recuperaron protagonismo y lograron mostrar, mediante ejemplos concretos de la UNaM, el perjuicio que las políticas nacionales ocasionan a las&hellip;",
-            "image": "https://hormigue.ar/media/posts/107/tranca-hormiguear.png",
-            "author": {
-                "name": "marce oliveira"
-            },
-            "tags": [
-                   "sindicalismo",
-                   "salario",
-                   "plastas",
-                   "paro activo",
-                   "ombliguismo",
-                   "oficialismo permanente",
-                   "movimiento",
-                   "democracia",
-                   "Ley de Financiamiento"
-            ],
-            "date_published": "2026-10-27T23:37:00-03:00",
-            "date_modified": "2026-12-12T07:02:24-03:00"
         }
     ]
 }
