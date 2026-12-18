@@ -559,29 +559,35 @@
 #barra-busqueda button { all:unset; box-sizing:border-box; flex:0 0 auto; padding:14px 14px; color:#fff; font:700 0.85rem/1.25 'Inter',sans-serif; white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 #barra-busqueda button:hover, #barra-busqueda button:focus-visible, #barra-busqueda button:active { color:#C08081; }
 @media (max-width:768px) { #barra-busqueda input { font-size:16px; } } /* evita el zoom automático en iOS */
-@media print { #barra-busqueda { display:none !important; } }</style><style>/* E. BARRA DE BÚSQUEDA FLOTANTE (misma estética que #menu-hormiga) */
-#barra-busqueda { position:fixed; z-index:9999999; box-sizing:border-box; width:min(480px, calc(100vw - 16px)); padding:4px; background:rgba(0,0,0,0.82); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); border:1px solid #A30000; border-radius:4px; box-shadow:0 0 12px rgba(163,0,0,0.55); }
-#barra-busqueda form { all:unset; display:flex; align-items:center; gap:2px; }
-#barra-busqueda input { all:unset; box-sizing:border-box; flex:1 1 auto; min-width:0; padding:14px 14px; min-height:48px; color:#fff; font:500 0.9rem/1.25 'Inter',sans-serif; caret-color:#C08081; -webkit-user-select:text; user-select:text; }
-#barra-busqueda input::placeholder { color:#fff; opacity:0.55; }
-#barra-busqueda button { all:unset; box-sizing:border-box; flex:0 0 auto; padding:14px 14px; color:#fff; font:700 0.85rem/1.25 'Inter',sans-serif; white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent; }
-#barra-busqueda button:hover, #barra-busqueda button:focus-visible, #barra-busqueda button:active { color:#C08081; }
-@media (max-width:768px) { #barra-busqueda input { font-size:16px; } } /* evita el zoom automático en iOS */
-@media print { #barra-busqueda { display:none !important; } }</style><style>/* E. BARRA DE BÚSQUEDA FLOTANTE (misma estética que #menu-hormiga) */
-#barra-busqueda { position:fixed; z-index:9999999; box-sizing:border-box; width:min(480px, calc(100vw - 16px)); padding:4px; background:rgba(0,0,0,0.82); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); border:1px solid #A30000; border-radius:4px; box-shadow:0 0 12px rgba(163,0,0,0.55); }
-#barra-busqueda form { all:unset; display:flex; align-items:center; gap:2px; }
-#barra-busqueda input { all:unset; box-sizing:border-box; flex:1 1 auto; min-width:0; padding:14px 14px; min-height:48px; color:#fff; font:500 0.9rem/1.25 'Inter',sans-serif; caret-color:#C08081; -webkit-user-select:text; user-select:text; }
-#barra-busqueda input::placeholder { color:#fff; opacity:0.55; }
-#barra-busqueda button { all:unset; box-sizing:border-box; flex:0 0 auto; padding:14px 14px; color:#fff; font:700 0.85rem/1.25 'Inter',sans-serif; white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent; }
-#barra-busqueda button:hover, #barra-busqueda button:focus-visible, #barra-busqueda button:active { color:#C08081; }
-@media (max-width:768px) { #barra-busqueda input { font-size:16px; } } /* evita el zoom automático en iOS */
 @media print { #barra-busqueda { display:none !important; } }</style><script>/* E. BARRA DE BÚSQUEDA FLOTANTE: la lupa del menú abre una barra para escribir; Enter busca en el CSE de Google (misma ventana) */
 (function() {
     const CSE_RESPALDO = 'https://cse.google.com/cse?cx=b297059d507234803';
-    const LUPA = '#nav ul.icons a.fa-facebook-f, #header ul.icons a.fa-facebook-f, nav ul.icons a.fa-facebook-f, a[href*="cse.google.com/cse"]';
+    const ENLACE_CSE = 'a[href*="cse.google.com/cse"]';
+    const LUPA = 'a[data-cse]';
+    const EXCLUIDOS = 'footer, .post__share, .post__share-popup, .post__content, .page__content, .post__entry, #barra-busqueda';
     let barra = null;
 
     const cerrar = () => { if (barra) barra.remove(); barra = null; };
+
+    /* Neutraliza el enlace de la lupa (también el clon del menú hamburguesa): guarda el destino en data-cse
+       y deja href="#buscar", así ningún manejador de la plantilla puede navegar o abrir pestañas con él. */
+    function preparar() {
+        document.querySelectorAll(ENLACE_CSE).forEach(a => {
+            if (a.closest(EXCLUIDOS)) return;
+            a.dataset.cse = a.href;
+            a.setAttribute('href', '#buscar');
+            a.removeAttribute('target');
+        });
+    }
+    preparar();
+    document.addEventListener('DOMContentLoaded', preparar);
+    window.addEventListener('load', preparar);
+    let pendiente = false;
+    new MutationObserver(() => {
+        if (pendiente) return;
+        pendiente = true;
+        requestAnimationFrame(() => { pendiente = false; preparar(); });
+    }).observe(document.documentElement, { childList: true, subtree: true });
 
     function abrir(lupa) {
         const r = lupa.getBoundingClientRect();
@@ -592,7 +598,7 @@
             '<form>' +
                 '<input type="text" name="q" placeholder="Buscar en Hormiguear…" aria-label="Buscar en Hormiguear" ' +
                        'enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200">' +
-                '<button type="submit">🔍 Picá</button>' +
+                '<button type="submit">🔍 Buscar</button>' +
             '</form>';
         document.body.appendChild(barra);
 
@@ -608,7 +614,7 @@
             const q = input.value.trim();
             if (!q) { input.focus(); return; }
             let u;
-            try { u = new URL(lupa.href); } catch (_) { u = new URL(CSE_RESPALDO); }
+            try { u = new URL(lupa.dataset.cse || CSE_RESPALDO); } catch (_) { u = new URL(CSE_RESPALDO); }
             u.searchParams.set('q', q);
             u.hash = 'gsc.tab=0&gsc.q=' + encodeURIComponent(q);
             cerrar();
@@ -617,13 +623,14 @@
         input.focus();
     }
 
-    // La lupa abre/cierra la barra. Con Ctrl/Cmd/Shift/Alt o clic central sigue funcionando como enlace normal.
-    document.addEventListener('click', e => {
+    // La lupa abre/cierra la barra. Se escucha en window y en fase de captura para llegar antes que la plantilla.
+    window.addEventListener('click', e => {
         const lupa = e.target.closest && e.target.closest(LUPA);
-        if (!lupa || lupa.closest('footer, .post__share, .post__share-popup')) return;
+        if (!lupa) return;
         if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
-        e.stopPropagation();   // la plantilla (menú móvil) abría otra pestaña por su cuenta
+        e.stopPropagation();
+        e.stopImmediatePropagation();
         if (barra) cerrar(); else abrir(lupa);
     }, true);
 
