@@ -548,8 +548,8 @@
         menu.innerHTML =
             '<button type="button" data-a="c">⧉ Copiar</button>' +
             '<button type="button" data-a="l">🔗 Copiar enlace al texto</button>' +
-            '<button type="button" data-a="g">🔍 Buscar en Google</button>' +
-            '<button type="button" data-a="t">🌐 Traducir selección</button>';
+            '<button type="button" data-a="g">🔍︎ Buscar en Google</button>' +
+            '<button type="button" data-a="t">㊗ Traducir selección</button>';
         // Evita que tocar el menú deseleccione el texto
         menu.addEventListener('mousedown', ev => ev.preventDefault());
         menu.addEventListener('click', ev => {
@@ -668,7 +668,7 @@
             '<form>' +
                 '<input type="text" name="q" placeholder="Buscar en Hormiguear…" aria-label="Buscar en Hormiguear" ' +
                        'enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200">' +
-                '<button type="submit">🔍 Buscar</button>' +
+                '<button type="submit">🔍︎ Picá</button>' +
             '</form>';
         document.body.appendChild(barra);
 
