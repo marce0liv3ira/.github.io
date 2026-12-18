@@ -117,7 +117,7 @@
         overlay.innerHTML = `
             <div style="padding:25px 30px; border:3px solid #A30000; background:rgba(0,0,0,0.75); width:95%; max-width:540px; box-shadow:0 0 25px rgba(163,0,0,0.5); border-radius:8px;">
                 <h2 style="color:#FFF; font-family:'Inter',sans-serif; font-weight:700; margin-bottom:15px; font-size:1.2rem; text-transform:uppercase;">¡PINTÓ CAPTURA!</h2>
-                <h5 style="color:#FFF; font-family:'Roboto',sans-serif; font-weight:500; font-size:0.90rem; line-height:1.4; margin-bottom:8px;">Si te gustó o disgustó el contenido y querés hormiguear</h5>
+                <h5 style="color:#FFF; font-family:'Roboto',sans-serif; font-weight:500; font-size:0.90rem; line-height:1.4; margin-bottom:8px;">Si te gustó o disgustó el contenido podés hormiguear</h5>
                 <h4 style="color:#FFF; font-family:'Roboto',sans-serif; font-size:0.90rem; font-weight:700; margin-top:0;">🔗 compartí este sitio 🔗</h4>
                 <p style="color:#FFF; margin-top:15px; font-family:'Roboto',sans-serif; font-size:0.75rem; opacity:0.8; text-align:center;">(El enlace a esta página ya está en tu portapapeles)</p>
             </div>`;
@@ -394,7 +394,7 @@
             c.fillRect(0, 0, w, h);
             c.drawImage(base, 0, 0);
 
-            // Franja a tres cuartos de altura, con margen respecto del borde inferior
+            // Franja
             const alto = Math.round(Math.min(Math.max(w * 0.075, 34), h * 0.22));
             const y = Math.round(Math.min(h * 0.75, h - alto - h * 0.03));
             c.fillStyle = 'rgba(163,0,0,0.62)';
@@ -436,7 +436,7 @@
         e.preventDefault();
         menu = document.createElement('div');
         menu.id = 'menu-hormiga';
-        menu.innerHTML = '<button type="button" data-a="d">⇩ Descargar</button><button type="button" data-a="c">🔗 Copiar</button>';
+        menu.innerHTML = '<button type="button" data-a="d">⇩ Descargar</button><button type="button" data-a="c">⧉ Copiar</button>';
         menu.addEventListener('click', ev => {
             const b = ev.target.closest('button');
             if (!b) return;
@@ -456,7 +456,7 @@
     imp.id = 'marca-impresion';
     imp.innerHTML = '<img src="' + LOGO + '" alt=""><span></span>';
     document.body.appendChild(imp);
-    const textoImp = () => { imp.querySelector('span').textContent = 'Hormiguear · ' + location.href; };
+    const textoImp = () => { imp.querySelector('span').textContent = 'Hormiguear ● https://' + location.href; };
     textoImp();
     window.addEventListener('beforeprint', textoImp);
 
