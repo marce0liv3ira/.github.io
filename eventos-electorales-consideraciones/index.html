@@ -2,13 +2,7 @@
                background-image: url(https://hormigue.ar/assets/images/overlay.png), linear-gradient(0deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url(https://hormigue.ar/media/website/hormigas-negativas-rojo-3-2.avif);
            }</style><noscript><style>img[loading] {
                     opacity: 1;
-                }</style></noscript><meta name="google-site-verification" content="CbjAH9ed_2BvMIOHsn7TaOrmsT29B55uEVeKvDj-zkQ"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://pica.hormigue.ar"><link rel="preload" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed&family=Bebas+Neue&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed&family=Bebas+Neue&display=swap" rel="stylesheet"></noscript><meta name="theme-color" content="#991A1A"><meta name="msapplication-navbutton-color" content="#991A1A"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" type="image/png" href="https://pica.hormigue.ar/hormiMG/logo-hormi-new%20(ico).png" media="(prefers-color-scheme: light)"><link rel="icon" type="image/png" href="https://pica.hormigue.ar/hormiMG/icohormiblancovec%20(ico).png" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" sizes="180x180" href="/icon-192.png"><link rel="manifest" href="/manifest.webmanifest"><script>document.querySelectorAll('a[href*="pica.hormigue.ar"]').forEach(function (a) {
-  var rel = (a.getAttribute('rel') || '').split(/\s+/).filter(function (r) {
-    return r && r.toLowerCase() !== 'noreferrer';
-  });
-  if (rel.length) { a.setAttribute('rel', rel.join(' ')); } else { a.removeAttribute('rel'); }
-  a.referrerPolicy = 'strict-origin-when-cross-origin';
-});</script><link rel="stylesheet" href="https://hormigue.ar/media/plugins/coreLightboxGallery/photoswipe.min.css"><style>:root {
+                }</style></noscript><meta name="google-site-verification" content="CbjAH9ed_2BvMIOHsn7TaOrmsT29B55uEVeKvDj-zkQ"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://pica.hormigue.ar"><link rel="preload" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed&family=Bebas+Neue&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed&family=Bebas+Neue&display=swap" rel="stylesheet"></noscript><meta name="theme-color" content="#991A1A"><meta name="msapplication-navbutton-color" content="#991A1A"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" type="image/png" href="https://pica.hormigue.ar/hormiMG/logo-hormi-new%20(ico).png" media="(prefers-color-scheme: light)"><link rel="icon" type="image/png" href="https://pica.hormigue.ar/hormiMG/icohormiblancovec%20(ico).png" media="(prefers-color-scheme: dark)"><link rel="apple-touch-icon" sizes="180x180" href="/icon-192.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="https://hormigue.ar/media/plugins/coreLightboxGallery/photoswipe.min.css"><style>:root {
 		       	 --pswp-bg: rgba(0,0,0,0.79);
 					 --pswp-placeholder-bg: rgba(38, 40, 44, 1);
 					 --pswp-ui-bg: rgba(96,5,5,0.82);
@@ -188,14 +182,16 @@
             title.parentNode.insertBefore(rt, title);
         }
 
-        // 7. Enlaces sociales en pestaña nueva
-        document.querySelectorAll('.post__footer .icons a, .share-buttons a, div.shared a, ul.icons a').forEach(b => {
-            if (!b.classList.contains('js-share') && !b.href.startsWith('mailto:')) {
-                b.target = '_blank';
-                b.rel = 'noopener noreferrer';
-            }
-        });
-
+        // 7. Enlaces a externos 
+const PROPIOS = ['hormigue.ar', 'pica.hormigue.ar'];
+document.querySelectorAll('.post__footer .icons a, .share-buttons a, div.shared a, ul.icons a').forEach(b => {
+    if (b.classList.contains('js-share') || b.href.startsWith('mailto:')) return;
+    let host = '';
+    try { host = new URL(b.href, location.href).hostname; } catch (_) { return; }
+    if (PROPIOS.includes(host)) return; // es tuyo: no lo toques
+    b.target = '_blank';
+    b.rel = 'noopener noreferrer';
+});
         // 8. Lightbox
         const lightbox = document.createElement("div");
         lightbox.className = "lightbox-overlay";
