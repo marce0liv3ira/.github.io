@@ -59,6 +59,21 @@
 <!-- App instalable -->
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-192.png">
 <link rel="manifest" href="/manifest.webmanifest">
+<!-- hormi-pica-ref
+     DÓNDE VA: Publii › Herramientas y complementos › Código personalizado › Pie de página (footer).
+     QUÉ HACE: a los enlaces a pica.hormigue.ar les saca "noreferrer" para que el navegador
+     mande el Referer y la regla «Juira!» de Cloudflare los deje pasar. Deja "noopener",
+     que es lo que protege la pestaña. Cubre también las entradas futuras.
+     CÓMO SE DESHACE: borrá este bloque, renderizá y sincronizá. -->
+<script>
+document.querySelectorAll('a[href*="pica.hormigue.ar"]').forEach(function (a) {
+  var rel = (a.getAttribute('rel') || '').split(/\s+/).filter(function (r) {
+    return r && r.toLowerCase() !== 'noreferrer';
+  });
+  if (rel.length) { a.setAttribute('rel', rel.join(' ')); } else { a.removeAttribute('rel'); }
+  a.referrerPolicy = 'strict-origin-when-cross-origin';
+});
+</script>
        
     </head>
     <body class="is-preload page-template">
