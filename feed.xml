@@ -3,12 +3,35 @@
     <title>HORMIGUEAR</title>
     <link href="https://hormigue.ar/feed.xml" rel="self" />
     <link href="https://hormigue.ar" />
-    <updated>2026-12-19T07:56:59-03:00</updated>
+    <updated>2026-12-20T11:49:37-03:00</updated>
     <author>
         <name>marce oliveira</name>
     </author>
     <id>https://hormigue.ar</id>
 
+    <entry>
+        <title>Ocio y porvenir</title>
+        <author>
+            <name>marce oliveira</name>
+        </author>
+        <link href="https://hormigue.ar/ocio-y-porvenir/"/>
+        <id>https://hormigue.ar/ocio-y-porvenir/</id>
+        <media:content url="https://hormigue.ar/media/posts/119/corapartiomamboreta.jpg" medium="image" />
+            <category term="ombliguismo"/>
+            <category term="ocio"/>
+            <category term="literatura"/>
+            <category term="libros"/>
+            <category term="democracia"/>
+
+        <updated>2026-12-20T09:44:20-03:00</updated>
+            <summary type="html">
+                <![CDATA[
+                        <img src="https://hormigue.ar/media/posts/119/corapartiomamboreta.jpg" alt="Corazón partío de Mamboretá - Fito Marteniuk" />
+                    Tres libros, tres fantasmas y el futuro que cada cual le apuesta al capitalismo: la vorágine de Berman, el muro de Fisher y la nostalgia que desarma Ramas. Pronósticos extendidos&hellip;
+                ]]>
+            </summary>
+        <content></content>
+    </entry>
     <entry>
         <title>Vinagreta</title>
         <author>
@@ -249,32 +272,6 @@
                 <![CDATA[
                         <img src="https://hormigue.ar/media/posts/109/IMG_20261029_075230950_HDR~2.jpg" alt="" />
                     La reunión duró dos horas y media, fue muy concurrida. Por razones de síntesis, varios datos están en los bloques de comentarios y las llamadas a pie, subrayadas en rojo.
-                ]]>
-            </summary>
-        <content></content>
-    </entry>
-    <entry>
-        <title>La cosa Smaunam</title>
-        <author>
-            <name>marce oliveira</name>
-        </author>
-        <link href="https://hormigue.ar/la-cosa-smaunam/"/>
-        <id>https://hormigue.ar/la-cosa-smaunam/</id>
-        <media:content url="https://hormigue.ar/media/posts/108/portaesacosa.png" medium="image" />
-            <category term="plastas"/>
-            <category term="oficialismo permanente"/>
-            <category term="mersada"/>
-            <category term="democracia"/>
-            <category term="comunicación"/>
-            <category term="blendi U"/>
-            <category term="adornideada"/>
-            <category term="Smaunam"/>
-
-        <updated>2026-10-28T23:08:03-03:00</updated>
-            <summary type="html">
-                <![CDATA[
-                        <img src="https://hormigue.ar/media/posts/108/portaesacosa.png" alt="" />
-                    El Manual de organización y funciones del Smaunam está disponible para descarga en el visor de documentos al final de esta página. Pronto también estará entre los demás archivos en&hellip;
                 ]]>
             </summary>
         <content></content>
