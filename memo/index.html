@@ -550,12 +550,9 @@ document.querySelectorAll('.post__footer .icons a, .share-buttons a, div.shared 
             ev.preventDefault();
             const q = input.value.trim();
             if (!q) { input.focus(); return; }
-            let u;
-            try { u = new URL(lupa.dataset.cse || CSE_RESPALDO); } catch (_) { u = new URL(CSE_RESPALDO); }
-            u.searchParams.set('q', q);
-            u.hash = 'gsc.tab=0&gsc.q=' + encodeURIComponent(q);
-            cerrar();
-            location.assign(u.href);   // siempre en la misma ventana
+            
+cerrar();
+location.assign('/buscar/?q=' + encodeURIComponent(q));   // página propia de resultados, misma ventana
         });
         input.focus();
     }
