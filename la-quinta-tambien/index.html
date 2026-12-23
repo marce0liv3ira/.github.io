@@ -514,6 +514,7 @@ document.querySelectorAll('.post__footer .icons a, .share-buttons a, div.shared 
                 '<button type="submit">🔍︎ Picá</button>' +
             '</form>';
         document.body.appendChild(barra);
+document.body.classList.remove('is-navPanel-visible');   // repliega el menú hamburguesa al abrir la barra
 
         // Debajo de la lupa, alineada a su borde derecho; en pantallas angostas ocupa el ancho disponible
         const w = barra.offsetWidth, h = barra.offsetHeight;
