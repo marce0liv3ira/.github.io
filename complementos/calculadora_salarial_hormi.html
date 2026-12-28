@@ -158,6 +158,50 @@
             box-shadow: 0 0 8px #ff4d4d;
         }
 
+        /* --- SWITCH SÍ/NO --- (pisa el estilo del tema, que oculta los checkbox) */
+        .tacuru-calculadora input.hormi-switch {
+            appearance: none;
+            -webkit-appearance: none;
+            float: none;
+            opacity: 1;
+            z-index: auto;
+            display: block;
+            position: relative;
+            flex-shrink: 0;
+            width: 68px;
+            height: 32px;
+            margin: 4px 0;
+            padding: 0;
+            background-color: #333333;
+            border: 1px solid #8E7171;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .tacuru-calculadora input.hormi-switch::before { /* perilla */
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #FAF6ED;
+            transition: transform 0.2s ease;
+        }
+        .tacuru-calculadora input.hormi-switch::after { /* texto No / Sí */
+            content: "No";
+            position: absolute;
+            top: 0;
+            right: 11px;
+            color: #FFFFFF;
+            font: 500 0.9rem/30px 'Roboto Condensed', sans-serif;
+        }
+        .tacuru-calculadora input.hormi-switch:checked { background-color: #A30000; border-color: #ff4d4d; }
+        .tacuru-calculadora input.hormi-switch:checked::before { transform: translateX(36px); }
+        .tacuru-calculadora input.hormi-switch:checked::after { content: "Sí"; right: auto; left: 13px; }
+        .tacuru-calculadora input.hormi-switch:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+
         .calc-value {
             font-weight: 500;
             text-align: right;
@@ -400,19 +444,13 @@ article.post {
                         <!-- SWITCH ZONA DESFAVORABLE -->
                         <div class="calc-row" style="margin-top: 5px; border-top: 1px solid rgba(255,255,255,0.3);">
                             <label for="sel-zona">Zona Desfavorable</label>
-                            <select class="calc-select" id="sel-zona">
-                                <option value="si">Sí</option>
-                                <option value="no" selected>No</option>
-                            </select>
+                            <input type="checkbox" role="switch" class="hormi-switch" id="sel-zona">
                         </div>
 
                         <!-- SWITCH RIESGO: 10% del básico de la categoría de revista. El * remite a la nota del pie -->
                         <div class="calc-row">
                             <label for="sel-riesgo">Riesgo*</label>
-                            <select class="calc-select" id="sel-riesgo">
-                                <option value="si">Sí</option>
-                                <option value="no" selected>No</option>
-                            </select>
+                            <input type="checkbox" role="switch" class="hormi-switch" id="sel-riesgo">
                         </div>
 
                         <div class="calc-row">
@@ -444,24 +482,15 @@ article.post {
 
                         <div class="calc-row" style="margin-top: 5px; border-top: 1px solid rgba(255,255,255,0.3);">
                             <label for="sel-grado">¿Percibe Adic. Grado?</label>
-                            <select class="calc-select" id="sel-grado">
-                                <option value="si" selected>Sí</option>
-                                <option value="no">No</option>
-                            </select>
+                            <input type="checkbox" role="switch" class="hormi-switch" id="sel-grado" checked>
                         </div>
                         <div class="calc-row">
                             <label for="sel-cap">¿Percibe Capacitación?</label>
-                            <select class="calc-select" id="sel-cap">
-                                <option value="si" selected>Sí</option>
-                                <option value="no">No</option>
-                            </select>
+                            <input type="checkbox" role="switch" class="hormi-switch" id="sel-cap" checked>
                         </div>
                         <div class="calc-row">
                             <label for="sel-afiliado">Afiliado Gremio</label>
-                            <select class="calc-select" id="sel-afiliado">
-                                <option value="si" selected>Sí</option>
-                                <option value="no">No</option>
-                            </select>
+                            <input type="checkbox" role="switch" class="hormi-switch" id="sel-afiliado" checked>
                         </div>
                         <div class="calc-row" style="margin-top: 5px; border-top: 1px solid rgba(255,255,255,0.3);">
                             <label for="inp-garantia">Bono Garantía Salarial</label>
@@ -762,19 +791,19 @@ document.addEventListener('DOMContentLoaded', function() {
         
         const sueldoBasicoLiquidado = basicoBaseOficial * factorAumento;
 
-        const percibeZona = document.getElementById('sel-zona').value === 'si';
+        const percibeZona = document.getElementById('sel-zona').checked;
         const aniosAntiguedad = parseInt(document.getElementById('inp-antiguedad').value) || 0;
         const coefPermanencia = parseFloat(document.getElementById('sel-permanencia').value);
         const valTitulo = document.getElementById('sel-titulo').value;
-        const afiliado = document.getElementById('sel-afiliado').value === 'si';
-        const percibeGrado = document.getElementById('sel-grado').value === 'si';
-        const percibeCap = document.getElementById('sel-cap').value === 'si';
+        const afiliado = document.getElementById('sel-afiliado').checked;
+        const percibeGrado = document.getElementById('sel-grado').checked;
+        const percibeCap = document.getElementById('sel-cap').checked;
         
         const vGarantiaNRNB = parseFloat(document.getElementById('inp-garantia').value) || 0;
         const vSF = parseFloat(document.getElementById('inp-consuelo').value) || 0;
 
         const vZona = percibeZona ? (sueldoBasicoLiquidado * PCT_ZONA_BONO) : 0;
-        const percibeRiesgo = document.getElementById('sel-riesgo').value === 'si';
+        const percibeRiesgo = document.getElementById('sel-riesgo').checked;
         const vRiesgo = percibeRiesgo ? (sueldoBasicoLiquidado * PCT_RIESGO) : 0;
         const vAntiguedad = sueldoBasicoLiquidado * (aniosAntiguedad * PCT_ANTIGUEDAD);
         
@@ -845,7 +874,7 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('out-neto').innerText = formatoArs.format(neto);
     }
 
-    const elementos = document.querySelectorAll('.tacuru-calculadora .calc-input, .tacuru-calculadora .calc-select');
+    const elementos = document.querySelectorAll('.tacuru-calculadora .calc-input, .tacuru-calculadora .calc-select, .tacuru-calculadora .hormi-switch');
     elementos.forEach(el => {
         el.addEventListener('input', calcularSueldo);
         el.addEventListener('change', calcularSueldo);
