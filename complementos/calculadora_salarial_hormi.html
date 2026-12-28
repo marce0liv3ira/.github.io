@@ -406,6 +406,15 @@ article.post {
                             </select>
                         </div>
 
+                        <!-- SWITCH RIESGO: 10% del básico de la categoría de revista. El * remite a la nota del pie -->
+                        <div class="calc-row">
+                            <label for="sel-riesgo">Riesgo*</label>
+                            <select class="calc-select" id="sel-riesgo">
+                                <option value="si">Sí</option>
+                                <option value="no" selected>No</option>
+                            </select>
+                        </div>
+
                         <div class="calc-row">
                             <label for="inp-antiguedad">Antigüedad (Años)</label>
                             <input type="number" class="calc-input" id="inp-antiguedad" value="" min="0" step="1">
@@ -515,6 +524,10 @@ article.post {
                             <span class="label-out">338-GS ND NR NB</span>
                             <span class="calc-value" id="out-norem">$ 0.00</span>
                         </div>
+                        <div class="calc-row">
+                            <span class="label-out">RIESGO*</span>
+                            <span class="calc-value" id="out-riesgo">$ 0.00</span>
+                        </div>
                         <div class="calc-row" style="color: #ffcccc;">
                             <span class="label-out">347-SF REM NB ND</span>
                             <span class="calc-value" id="out-sf">$ 0.00</span>
@@ -582,7 +595,8 @@ article.post {
                         </a>
                         <br>
                         <b style="color: #D4B0A7;">Fuentes:</b> CCT 366/06; Instructivo de Liquidación de octubre de 2026; Guías de Liquidación VVAA UUNN.<br>
-			<b style="color: #D4B0A7;">Dato coyuntural:</b> la Canasta de Consumos Mínimos estimada por <a href="https://www.instagram.com/ateindec/" target="_blank" rel="noopener noreferrer">ATE-Indec</a> para NEA (noviembre de 2026) es de <b style="color: #F0E2DD;">$2.737.581</b>.<br>La CCM indica el ingreso <em>mínimo</em>, no óptimo. Incluye bienes y servicios básicos no contemplados en indicadores clásicos.<br>La <a href="https://www.instagram.com/fresufederal/" target="_blank" rel="noopener noreferrer">Frente de Sindicatos Unidos (Fresu)</a> calculó para <b style="color: #F0E2DD;">noviembre de 2026</b> una <a href="https://mundogremial.com/segun-el-fresu-el-salario-minimo-deberia-ser-de-3-305-580-ocho-veces-mas-que-el-actual/" target="_blank" rel="noopener noreferrer">Canasta de Consumos Mínimos</a> de <b style="color: #F0E2DD;">$3.305.580</b> con los datos IPC e Indec.
+			<b style="color: #D4B0A7;">Dato coyuntural:</b> la Canasta de Consumos Mínimos estimada por <a href="https://www.instagram.com/ateindec/" target="_blank" rel="noopener noreferrer">ATE-Indec</a> para NEA (noviembre de 2026) es de <b style="color: #F0E2DD;">$2.737.581</b>.<br>La CCM indica el ingreso <em>mínimo</em>, no óptimo. Incluye bienes y servicios básicos no contemplados en indicadores clásicos.<br>La <a href="https://www.instagram.com/fresufederal/" target="_blank" rel="noopener noreferrer">Frente de Sindicatos Unidos (Fresu)</a> calculó para <b style="color: #F0E2DD;">noviembre de 2026</b> una <a href="https://mundogremial.com/segun-el-fresu-el-salario-minimo-deberia-ser-de-3-305-580-ocho-veces-mas-que-el-actual/" target="_blank" rel="noopener noreferrer">Canasta de Consumos Mínimos</a> de <b style="color: #F0E2DD;">$3.305.580</b> con los datos IPC e Indec.<br>
+                        <b style="color: #D4B0A7;">* Riesgo:</b> es el pago por tareas que podrían poner en peligro la salud o la integridad de quien trabaja. La fórmula (10% del básico de la categoría de revista) me la pasó un compa de Oberá.
                     </div>
 
                     <div class="calc-footer-logo">
@@ -725,6 +739,7 @@ document.addEventListener('DOMContentLoaded', function() {
     };
 
     const PCT_ZONA_BONO = 0.50;
+    const PCT_RIESGO = 0.10; // Riesgo: 10% del básico de la categoría de revista
     const PCT_ANTIGUEDAD = 0.02; 
     const FIJO_DTO = 90.00;
     const FIJO_AC = 56.25;
@@ -759,6 +774,8 @@ document.addEventListener('DOMContentLoaded', function() {
         const vSF = parseFloat(document.getElementById('inp-consuelo').value) || 0;
 
         const vZona = percibeZona ? (sueldoBasicoLiquidado * PCT_ZONA_BONO) : 0;
+        const percibeRiesgo = document.getElementById('sel-riesgo').value === 'si';
+        const vRiesgo = percibeRiesgo ? (sueldoBasicoLiquidado * PCT_RIESGO) : 0;
         const vAntiguedad = sueldoBasicoLiquidado * (aniosAntiguedad * PCT_ANTIGUEDAD);
         
         const pctGradoReal = pctGradoCat[cat];
@@ -791,7 +808,7 @@ document.addEventListener('DOMContentLoaded', function() {
             vPermanencia = diferencia * coefPermanencia;
         }
 
-        const baseRemunerativa = sueldoBasicoLiquidado + vZona + vAntiguedad + vPermanencia + vTitulo + vGrado + vCap + FIJO_DTO + FIJO_AC + FIJO_VALES + vSF;
+        const baseRemunerativa = sueldoBasicoLiquidado + vZona + vRiesgo + vAntiguedad + vPermanencia + vTitulo + vGrado + vCap + FIJO_DTO + FIJO_AC + FIJO_VALES + vSF;
         const brutoTotal = baseRemunerativa + vGarantiaNRNB + FIJO_210_NRNB;
 
         const dOS = baseRemunerativa * 0.03;
@@ -807,6 +824,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         document.getElementById('out-basico').innerText = formatoArs.format(sueldoBasicoLiquidado);
         document.getElementById('out-zona').innerText = formatoArs.format(vZona);
+        document.getElementById('out-riesgo').innerText = formatoArs.format(vRiesgo);
         document.getElementById('out-antiguedad').innerText = formatoArs.format(vAntiguedad);
         document.getElementById('out-permanencia').innerText = formatoArs.format(vPermanencia);
         document.getElementById('out-titulo').innerText = formatoArs.format(vTitulo);
