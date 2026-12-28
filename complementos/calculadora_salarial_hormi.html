@@ -158,6 +158,50 @@
             box-shadow: 0 0 8px #ff4d4d;
         }
 
+        /* --- SWITCH SÍ/NO --- (pisa el estilo del tema, que oculta los checkbox) */
+        .tacuru-calculadora input.hormi-switch {
+            appearance: none;
+            -webkit-appearance: none;
+            float: none;
+            opacity: 1;
+            z-index: auto;
+            display: block;
+            position: relative;
+            flex-shrink: 0;
+            width: 68px;
+            height: 32px;
+            margin: 4px 0;
+            padding: 0;
+            background-color: #333333;
+            border: 1px solid #8E7171;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .tacuru-calculadora input.hormi-switch::before { /* perilla */
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #FAF6ED;
+            transition: transform 0.2s ease;
+        }
+        .tacuru-calculadora input.hormi-switch::after { /* texto No / Sí */
+            content: "No";
+            position: absolute;
+            top: 0;
+            right: 11px;
+            color: #FFFFFF;
+            font: 500 0.9rem/30px 'Roboto Condensed', sans-serif;
+        }
+        .tacuru-calculadora input.hormi-switch:checked { background-color: #A30000; border-color: #ff4d4d; }
+        .tacuru-calculadora input.hormi-switch:checked::before { transform: translateX(36px); }
+        .tacuru-calculadora input.hormi-switch:checked::after { content: "Sí"; right: auto; left: 13px; }
+        .tacuru-calculadora input.hormi-switch:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+
         .calc-value {
             font-weight: 500;
             text-align: right;
@@ -400,10 +444,13 @@ article.post {
                         <!-- SWITCH ZONA DESFAVORABLE -->
                         <div class="calc-row" style="margin-top: 5px; border-top: 1px solid rgba(255,255,255,0.3);">
                             <label for="sel-zona">Zona Desfavorable</label>
-                            <select class="calc-select" id="sel-zona">
-                                <option value="si">Sí</option>
-                                <option value="no" selected>No</option>
-                            </select>
+                            <input type="checkbox" role="switch" class="hormi-switch" id="sel-zona">
+                        </div>
+
+                        <!-- SWITCH RIESGO: 10% del básico de la categoría de revista. El * remite a la nota del pie -->
+                        <div class="calc-row">
+                            <label for="sel-riesgo">Riesgo*</label>
+                            <input type="checkbox" role="switch" class="hormi-switch" id="sel-riesgo">
                         </div>
 
                         <div class="calc-row">
@@ -435,24 +482,15 @@ article.post {
 
                         <div class="calc-row" style="margin-top: 5px; border-top: 1px solid rgba(255,255,255,0.3);">
                             <label for="sel-grado">¿Percibe Adic. Grado?</label>
-                            <select class="calc-select" id="sel-grado">
-                                <option value="si" selected>Sí</option>
-                                <option value="no">No</option>
-                            </select>
+                            <input type="checkbox" role="switch" class="hormi-switch" id="sel-grado" checked>
                         </div>
                         <div class="calc-row">
                             <label for="sel-cap">¿Percibe Capacitación?</label>
-                            <select class="calc-select" id="sel-cap">
-                                <option value="si" selected>Sí</option>
-                                <option value="no">No</option>
-                            </select>
+                            <input type="checkbox" role="switch" class="hormi-switch" id="sel-cap" checked>
                         </div>
                         <div class="calc-row">
                             <label for="sel-afiliado">Afiliado Gremio</label>
-                            <select class="calc-select" id="sel-afiliado">
-                                <option value="si" selected>Sí</option>
-                                <option value="no">No</option>
-                            </select>
+                            <input type="checkbox" role="switch" class="hormi-switch" id="sel-afiliado" checked>
                         </div>
                         <div class="calc-row" style="margin-top: 5px; border-top: 1px solid rgba(255,255,255,0.3);">
                             <label for="inp-garantia">Bono Garantía Salarial</label>
@@ -514,6 +552,10 @@ article.post {
                         <div class="calc-row" style="color: #e6b800;">
                             <span class="label-out">338-GS ND NR NB</span>
                             <span class="calc-value" id="out-norem">$ 0.00</span>
+                        </div>
+                        <div class="calc-row">
+                            <span class="label-out">RIESGO*</span>
+                            <span class="calc-value" id="out-riesgo">$ 0.00</span>
                         </div>
                         <div class="calc-row" style="color: #ffcccc;">
                             <span class="label-out">347-SF REM NB ND</span>
@@ -582,7 +624,8 @@ article.post {
                         </a>
                         <br>
                         <b style="color: #D4B0A7;">Fuentes:</b> CCT 366/06; Instructivo de Liquidación de octubre de 2026; Guías de Liquidación VVAA UUNN.<br>
-			<b style="color: #D4B0A7;">Dato coyuntural:</b> la Canasta de Consumos Mínimos estimada por <a href="https://www.instagram.com/ateindec/" target="_blank" rel="noopener noreferrer">ATE-Indec</a> para NEA (noviembre de 2026) es de <b style="color: #F0E2DD;">$2.737.581</b>.<br>La CCM indica el ingreso <em>mínimo</em>, no óptimo. Incluye bienes y servicios básicos no contemplados en indicadores clásicos.<br>La <a href="https://www.instagram.com/fresufederal/" target="_blank" rel="noopener noreferrer">Frente de Sindicatos Unidos (Fresu)</a> calculó para <b style="color: #F0E2DD;">noviembre de 2026</b> una <a href="https://mundogremial.com/segun-el-fresu-el-salario-minimo-deberia-ser-de-3-305-580-ocho-veces-mas-que-el-actual/" target="_blank" rel="noopener noreferrer">Canasta de Consumos Mínimos</a> de <b style="color: #F0E2DD;">$3.305.580</b> con los datos IPC e Indec.
+			<b style="color: #D4B0A7;">Dato coyuntural:</b> la Canasta de Consumos Mínimos estimada por <a href="https://www.instagram.com/ateindec/" target="_blank" rel="noopener noreferrer">ATE-Indec</a> para NEA (noviembre de 2026) es de <b style="color: #F0E2DD;">$2.737.581</b>.<br>La CCM indica el ingreso <em>mínimo</em>, no óptimo. Incluye bienes y servicios básicos no contemplados en indicadores clásicos.<br>La <a href="https://www.instagram.com/fresufederal/" target="_blank" rel="noopener noreferrer">Frente de Sindicatos Unidos (Fresu)</a> calculó para <b style="color: #F0E2DD;">noviembre de 2026</b> una <a href="https://mundogremial.com/segun-el-fresu-el-salario-minimo-deberia-ser-de-3-305-580-ocho-veces-mas-que-el-actual/" target="_blank" rel="noopener noreferrer">Canasta de Consumos Mínimos</a> de <b style="color: #F0E2DD;">$3.305.580</b> con los datos IPC e Indec.<br>
+                        <b style="color: #D4B0A7;">* Riesgo:</b> es el pago por tareas que podrían poner en peligro la salud o la integridad de quien trabaja. La fórmula (10% del básico de la categoría de revista) me la pasó un compa de Oberá. El <a href="https://www.argentina.gob.ar/normativa/nacional/norma-115242/texto" target="_blank" rel="noopener noreferrer">CCT 366/06 (art. 71)</a> fija ese 10% como tope.
                     </div>
 
                     <div class="calc-footer-logo">
@@ -725,6 +768,7 @@ document.addEventListener('DOMContentLoaded', function() {
     };
 
     const PCT_ZONA_BONO = 0.50;
+    const PCT_RIESGO = 0.10; // Riesgo: 10% del básico de la categoría de revista
     const PCT_ANTIGUEDAD = 0.02; 
     const FIJO_DTO = 90.00;
     const FIJO_AC = 56.25;
@@ -747,18 +791,20 @@ document.addEventListener('DOMContentLoaded', function() {
         
         const sueldoBasicoLiquidado = basicoBaseOficial * factorAumento;
 
-        const percibeZona = document.getElementById('sel-zona').value === 'si';
+        const percibeZona = document.getElementById('sel-zona').checked;
         const aniosAntiguedad = parseInt(document.getElementById('inp-antiguedad').value) || 0;
         const coefPermanencia = parseFloat(document.getElementById('sel-permanencia').value);
         const valTitulo = document.getElementById('sel-titulo').value;
-        const afiliado = document.getElementById('sel-afiliado').value === 'si';
-        const percibeGrado = document.getElementById('sel-grado').value === 'si';
-        const percibeCap = document.getElementById('sel-cap').value === 'si';
+        const afiliado = document.getElementById('sel-afiliado').checked;
+        const percibeGrado = document.getElementById('sel-grado').checked;
+        const percibeCap = document.getElementById('sel-cap').checked;
         
         const vGarantiaNRNB = parseFloat(document.getElementById('inp-garantia').value) || 0;
         const vSF = parseFloat(document.getElementById('inp-consuelo').value) || 0;
 
         const vZona = percibeZona ? (sueldoBasicoLiquidado * PCT_ZONA_BONO) : 0;
+        const percibeRiesgo = document.getElementById('sel-riesgo').checked;
+        const vRiesgo = percibeRiesgo ? (sueldoBasicoLiquidado * PCT_RIESGO) : 0;
         const vAntiguedad = sueldoBasicoLiquidado * (aniosAntiguedad * PCT_ANTIGUEDAD);
         
         const pctGradoReal = pctGradoCat[cat];
@@ -791,7 +837,7 @@ document.addEventListener('DOMContentLoaded', function() {
             vPermanencia = diferencia * coefPermanencia;
         }
 
-        const baseRemunerativa = sueldoBasicoLiquidado + vZona + vAntiguedad + vPermanencia + vTitulo + vGrado + vCap + FIJO_DTO + FIJO_AC + FIJO_VALES + vSF;
+        const baseRemunerativa = sueldoBasicoLiquidado + vZona + vRiesgo + vAntiguedad + vPermanencia + vTitulo + vGrado + vCap + FIJO_DTO + FIJO_AC + FIJO_VALES + vSF;
         const brutoTotal = baseRemunerativa + vGarantiaNRNB + FIJO_210_NRNB;
 
         const dOS = baseRemunerativa * 0.03;
@@ -807,6 +853,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         document.getElementById('out-basico').innerText = formatoArs.format(sueldoBasicoLiquidado);
         document.getElementById('out-zona').innerText = formatoArs.format(vZona);
+        document.getElementById('out-riesgo').innerText = formatoArs.format(vRiesgo);
         document.getElementById('out-antiguedad').innerText = formatoArs.format(vAntiguedad);
         document.getElementById('out-permanencia').innerText = formatoArs.format(vPermanencia);
         document.getElementById('out-titulo').innerText = formatoArs.format(vTitulo);
@@ -827,7 +874,7 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('out-neto').innerText = formatoArs.format(neto);
     }
 
-    const elementos = document.querySelectorAll('.tacuru-calculadora .calc-input, .tacuru-calculadora .calc-select');
+    const elementos = document.querySelectorAll('.tacuru-calculadora .calc-input, .tacuru-calculadora .calc-select, .tacuru-calculadora .hormi-switch');
     elementos.forEach(el => {
         el.addEventListener('input', calcularSueldo);
         el.addEventListener('change', calcularSueldo);
