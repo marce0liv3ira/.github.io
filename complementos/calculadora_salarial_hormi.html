@@ -246,7 +246,8 @@
             }
             .calc-footer {
                 flex-direction: column;
-                text-align: center;
+                align-items: flex-start;
+                text-align: left;
             }
             .calc-footer-logo img {
                 width: 120px;
@@ -444,13 +445,13 @@ article.post {
                         <!-- SWITCH ZONA DESFAVORABLE -->
                         <div class="calc-row" style="margin-top: 5px; border-top: 1px solid rgba(255,255,255,0.3);">
                             <label for="sel-zona">Zona Desfavorable</label>
-                            <input type="checkbox" role="switch" class="hormi-switch" id="sel-zona">
+                            <input type="checkbox" role="switch" class="hormi-switch" autocomplete="off" id="sel-zona">
                         </div>
 
                         <!-- SWITCH RIESGO: 10% del básico de la categoría de revista. El * remite a la nota del pie -->
                         <div class="calc-row">
                             <label for="sel-riesgo">Riesgo*</label>
-                            <input type="checkbox" role="switch" class="hormi-switch" id="sel-riesgo">
+                            <input type="checkbox" role="switch" class="hormi-switch" autocomplete="off" id="sel-riesgo">
                         </div>
 
                         <div class="calc-row">
@@ -482,15 +483,15 @@ article.post {
 
                         <div class="calc-row" style="margin-top: 5px; border-top: 1px solid rgba(255,255,255,0.3);">
                             <label for="sel-grado">¿Percibe Adic. Grado?</label>
-                            <input type="checkbox" role="switch" class="hormi-switch" id="sel-grado" checked>
+                            <input type="checkbox" role="switch" class="hormi-switch" autocomplete="off" id="sel-grado">
                         </div>
                         <div class="calc-row">
                             <label for="sel-cap">¿Percibe Capacitación?</label>
-                            <input type="checkbox" role="switch" class="hormi-switch" id="sel-cap" checked>
+                            <input type="checkbox" role="switch" class="hormi-switch" autocomplete="off" id="sel-cap">
                         </div>
                         <div class="calc-row">
                             <label for="sel-afiliado">Afiliado Gremio</label>
-                            <input type="checkbox" role="switch" class="hormi-switch" id="sel-afiliado" checked>
+                            <input type="checkbox" role="switch" class="hormi-switch" autocomplete="off" id="sel-afiliado">
                         </div>
                         <div class="calc-row" style="margin-top: 5px; border-top: 1px solid rgba(255,255,255,0.3);">
                             <label for="inp-garantia">Bono Garantía Salarial</label>
@@ -881,6 +882,12 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     calcularSueldo();
+
+    // Al volver atrás, el navegador puede mostrar la página tal como quedó: apaga los switches y recalcula
+    window.addEventListener('pageshow', function(e) {
+        if (e.persisted) document.querySelectorAll('.tacuru-calculadora .hormi-switch').forEach(sw => { sw.checked = false; });
+        calcularSueldo();
+    });
 });
 </script>
 
