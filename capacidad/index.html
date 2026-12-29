@@ -251,16 +251,41 @@ document.querySelectorAll('.post__footer .icons a, .share-buttons a, div.shared 
         });
     });
 
-    /* C. LLAMADAS AL PIE */
+    /* C. LLAMADAS AL PIE (V5: la caja se ubica junto al renglón tocado) */
     function recalcular() {
         document.querySelectorAll('.llamada-pie').forEach(el => {
-            el.onmouseenter = () => {
+            el.onmouseenter = ev => {
                 const caja = el.querySelector('.llamada-caja');
                 if (!caja) return;
-                caja.className = 'llamada-caja';
-                const r = el.getBoundingClientRect();
-                caja.classList.add(r.bottom + 300 > window.innerHeight ? 'pos-arriba' : 'pos-abajo');
-                const centro = r.left + r.width / 2;
+                const margen = 10, flecha = 8;
+
+                /* Una llamada larga ocupa varios renglones: se toma el que está bajo el puntero o el dedo */
+                const renglones = [...el.getClientRects()];
+                const ultimo = renglones[renglones.length - 1];
+                const r = renglones.find(t => ev.clientY >= t.top && ev.clientY <= t.bottom) || renglones[0];
+
+                /* Abajo si entra; arriba si no entra o si taparía el resto de la llamada */
+                const alto = caja.offsetHeight + flecha + margen;
+                const entraAbajo = r.bottom + alto <= window.innerHeight;
+                const entraArriba = r.top - alto >= 0;
+                const arriba = entraArriba && (!entraAbajo || r !== ultimo);
+
+                /* Centrada en el renglón, sin salirse de la pantalla */
+                const ancho = caja.offsetWidth, centro = r.left + r.width / 2;
+                const tope = document.documentElement.clientWidth - ancho - margen;
+                const x = Math.max(margen, Math.min(centro - ancho / 2, tope));
+                const y = arriba ? r.top - flecha - caja.offsetHeight : r.bottom + flecha;
+
+                /* Se mide el punto de partida y se corrige la diferencia */
+                caja.style.setProperty('--llamada-x', '0px');
+                caja.style.setProperty('--llamada-y', '0px');
+                const base = caja.getBoundingClientRect();
+                caja.style.setProperty('--llamada-x', (x - base.left) + 'px');
+                caja.style.setProperty('--llamada-y', (y - base.top) + 'px');
+                caja.style.setProperty('--llamada-flecha', Math.max(14, Math.min(centro - x, ancho - 14)) + 'px');
+                caja.className = 'llamada-caja ' + (arriba ? 'pos-arriba' : 'pos-abajo');
+
+                /* Solo para quien todavía tenga el CSS V4 en la caché del navegador; el CSS V5 la ignora */
                 caja.classList.add(centro + 150 > window.innerWidth ? 'pos-izquierda' : centro - 150 < 0 ? 'pos-derecha' : 'pos-centro');
             };
         });
@@ -550,6 +575,77 @@ location.assign('/buscar/?q=' + encodeURIComponent(q));   // página propia de r
         if (barra && !barra.contains(e.target) && !(e.target.closest && e.target.closest(LUPA))) cerrar();
     });
     window.addEventListener('keyup', e => { if (e.key === 'Escape') cerrar(); });
+})();</script><style>.hormi-pdf { height:500px; overflow-y:auto; background:#fff; -webkit-overflow-scrolling:touch; }
+.hormi-pdf canvas { display:block; width:100%; height:auto; border-bottom:4px solid #000; }
+.post__entry .hormi-pdf-pie, .hormi-pdf-pie { margin:0 !important; padding:12px 0 0 !important; text-align:center !important; font:500 0.85rem/1.3 'Inter',sans-serif !important; }
+.visor-expediente .hormi-pdf-pie a { color:#FAF6ED !important; text-decoration:underline !important; }</style><script>(function () {
+    const CARPETA = 'https://hormigue.ar/media/files/';     // donde se suben los dos archivos .mjs
+    const sinVisor = navigator.pdfViewerEnabled === false ||
+        (/Android/.test(navigator.userAgent) && !/Firefox/.test(navigator.userAgent));
+    if (!sinVisor) return;
+
+    let motor;                                              // PDF.js se descarga una sola vez y solo si hace falta
+    const cargarMotor = () => motor = motor || import(CARPETA + 'hormi-pdf-4.10.38.mjs').then(m => {
+        m.GlobalWorkerOptions.workerSrc = CARPETA + 'hormi-pdf-worker-4.10.38.mjs';
+        return m;
+    });
+
+    async function mostrar(hoja, url) {
+        const m = await cargarMotor();
+        const pdf = await m.getDocument({ url: url, isEvalSupported: false }).promise;
+        const primera = (await pdf.getPage(1)).getViewport({ scale: 1 });
+        hoja.textContent = '';
+
+        /* Dibuja las páginas cercanas y borra las lejanas, para no llenar la memoria del celular */
+        const ojo = new IntersectionObserver(vistas => vistas.forEach(async v => {
+            const c = v.target;
+            c.cerca = v.isIntersecting;
+            if (!c.cerca) { if (c.tarea) c.tarea.cancel(); c.tarea = null; c.width = c.height = 0; return; }
+            const pagina = await pdf.getPage(c.numero);
+            if (!c.cerca || c.tarea) return;
+            const base = pagina.getViewport({ scale: 1 });
+            const vista = pagina.getViewport({ scale: hoja.clientWidth * Math.min(devicePixelRatio * 1.5, 4) / base.width });
+            c.width = vista.width; c.height = vista.height; c.style.aspectRatio = vista.width + '/' + vista.height;
+            c.tarea = pagina.render({ canvasContext: c.getContext('2d'), viewport: vista });
+            c.tarea.promise.catch(() => {});
+        }), { root: hoja, rootMargin: '600px 0px' });
+
+        for (let n = 1; n <= pdf.numPages; n++) {
+            const c = document.createElement('canvas');
+            c.numero = n;
+            c.width = c.height = 0;
+            c.style.aspectRatio = primera.width + '/' + primera.height;
+            c.setAttribute('role', 'img');
+            c.setAttribute('aria-label', 'Página ' + n + ' de ' + pdf.numPages);
+            hoja.append(c);
+            ojo.observe(c);
+        }
+    }
+
+    function preparar() {
+        document.querySelectorAll('iframe[src]').forEach(marco => {
+            const url = marco.src;
+            if (!/\.pdf$/i.test(url.split(/[?#]/)[0])) return;
+            const hoja = document.createElement('div');
+            hoja.className = 'hormi-pdf';
+            hoja.textContent = 'Cargando el PDF…';
+            const pie = document.createElement('p');
+            pie.className = 'hormi-pdf-pie';
+            const enlace = document.createElement('a');
+            enlace.href = url; enlace.target = '_blank'; enlace.rel = 'noopener';
+            enlace.textContent = 'Abrir el PDF completo';
+            pie.append(enlace);
+            (marco.closest('.post__iframe') || marco).replaceWith(hoja, pie);
+
+            /* Recién baja el PDF cuando el visor está por aparecer en pantalla */
+            new IntersectionObserver((v, o) => {
+                if (!v.some(x => x.isIntersecting)) return;
+                o.disconnect();
+                mostrar(hoja, url).catch(() => { hoja.style.height = 'auto'; hoja.style.padding = '20px'; hoja.textContent = 'Este PDF no se puede mostrar acá. Usá el enlace de abajo.'; });
+            }, { rootMargin: '400px' }).observe(hoja);
+        });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', preparar); else preparar();
 })();</script><script>(function() {
 			var originalTitle = document.title;
 			var timeout;

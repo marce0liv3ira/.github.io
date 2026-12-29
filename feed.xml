@@ -3,12 +3,38 @@
     <title>HORMIGUEAR</title>
     <link href="https://hormigue.ar/feed.xml" rel="self" />
     <link href="https://hormigue.ar" />
-    <updated>2026-12-26T16:35:06-03:00</updated>
+    <updated>2026-12-29T09:55:42-03:00</updated>
     <author>
         <name>marce oliveira</name>
     </author>
     <id>https://hormigue.ar</id>
 
+    <entry>
+        <title>El pesebre</title>
+        <author>
+            <name>marce oliveira</name>
+        </author>
+        <link href="https://hormigue.ar/pesebre/"/>
+        <id>https://hormigue.ar/pesebre/</id>
+        <media:content url="https://hormigue.ar/media/posts/121/pesebre.jpeg" medium="image" />
+            <category term="salario"/>
+            <category term="recursos"/>
+            <category term="pose"/>
+            <category term="plastas"/>
+            <category term="comunicación"/>
+            <category term="canicheo"/>
+            <category term="Smaunam"/>
+            <category term="Ley de Financiamiento"/>
+
+        <updated>2026-12-29T07:38:35-03:00</updated>
+            <summary type="html">
+                <![CDATA[
+                        <img src="https://hormigue.ar/media/posts/121/pesebre.jpeg" alt="" />
+                    Llegó la temporada de los buenos deseos. Algunas secretarías generales de la UNaM despiden un año «exigente, atravesado por grandes desafíos», celebran «el nacimiento de Jesús» y le piden a&hellip;
+                ]]>
+            </summary>
+        <content></content>
+    </entry>
     <entry>
         <title>Ocio y porvenir</title>
         <author>
@@ -244,34 +270,6 @@
                 <![CDATA[
                         <img src="https://hormigue.ar/media/posts/111/portada-hormiguear.jpg" alt="Registro de reunión de Apunam entre Cuerpo de Delegados y CD, 5 de noviembre." />
                     Comparto los informes y algunos comentarios sobre la última reunión de Apunam (5 de noviembre). Como siempre, los complemento con lecturas, observaciones y datos aportados verbalmente por compañeros delegados. No&hellip;
-                ]]>
-            </summary>
-        <content></content>
-    </entry>
-    <entry>
-        <title>Smaunam charla</title>
-        <author>
-            <name>marce oliveira</name>
-        </author>
-        <link href="https://hormigue.ar/smaunam-charla/"/>
-        <id>https://hormigue.ar/smaunam-charla/</id>
-        <media:content url="https://hormigue.ar/media/posts/109/IMG_20261029_075230950_HDR~2.jpg" medium="image" />
-            <category term="risa"/>
-            <category term="plastas"/>
-            <category term="oficialismo permanente"/>
-            <category term="mersada"/>
-            <category term="laboral"/>
-            <category term="democracia"/>
-            <category term="comunicación"/>
-            <category term="blendi U"/>
-            <category term="adornideada"/>
-            <category term="Smaunam"/>
-
-        <updated>2026-11-01T18:28:09-03:00</updated>
-            <summary type="html">
-                <![CDATA[
-                        <img src="https://hormigue.ar/media/posts/109/IMG_20261029_075230950_HDR~2.jpg" alt="" />
-                    La reunión duró dos horas y media, fue muy concurrida. Por razones de síntesis, varios datos están en los bloques de comentarios y las llamadas a pie, subrayadas en rojo.
                 ]]>
             </summary>
         <content></content>

@@ -11,6 +11,28 @@
     },
     "items": [
         {
+            "id": "https://hormigue.ar/pesebre/",
+            "url": "https://hormigue.ar/pesebre/",
+            "title": "El pesebre",
+            "summary": "Llegó la temporada de los buenos deseos. Algunas secretarías generales de la UNaM despiden un año «exigente, atravesado por grandes desafíos», celebran «el nacimiento de Jesús» y le piden a&hellip;",
+            "image": "https://hormigue.ar/media/posts/121/pesebre.jpeg",
+            "author": {
+                "name": "marce oliveira"
+            },
+            "tags": [
+                   "salario",
+                   "recursos",
+                   "pose",
+                   "plastas",
+                   "comunicación",
+                   "canicheo",
+                   "Smaunam",
+                   "Ley de Financiamiento"
+            ],
+            "date_published": "2026-12-29T07:38:35-03:00",
+            "date_modified": "2026-12-29T09:55:42-03:00"
+        },
+        {
             "id": "https://hormigue.ar/ocio-y-porvenir/",
             "url": "https://hormigue.ar/ocio-y-porvenir/",
             "title": "Ocio y porvenir",
@@ -212,30 +234,6 @@
             ],
             "date_published": "2026-11-07T10:28:00-03:00",
             "date_modified": "2026-12-26T16:33:45-03:00"
-        },
-        {
-            "id": "https://hormigue.ar/smaunam-charla/",
-            "url": "https://hormigue.ar/smaunam-charla/",
-            "title": "Smaunam charla",
-            "summary": "La reunión duró dos horas y media, fue muy concurrida. Por razones de síntesis, varios datos están en los bloques de comentarios y las llamadas a pie, subrayadas en rojo.",
-            "image": "https://hormigue.ar/media/posts/109/IMG_20261029_075230950_HDR~2.jpg",
-            "author": {
-                "name": "marce oliveira"
-            },
-            "tags": [
-                   "risa",
-                   "plastas",
-                   "oficialismo permanente",
-                   "mersada",
-                   "laboral",
-                   "democracia",
-                   "comunicación",
-                   "blendi U",
-                   "adornideada",
-                   "Smaunam"
-            ],
-            "date_published": "2026-11-01T18:28:09-03:00",
-            "date_modified": "2026-12-25T16:57:31-03:00"
         }
     ]
 }
