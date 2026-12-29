@@ -903,8 +903,9 @@ document.addEventListener('DOMContentLoaded', function() {
             vPermanencia = diferencia * coefPermanencia;
         }
 
-        const baseRemunerativa = sueldoBasicoLiquidado + vZona + vRiesgo + vFalla + vMayor + vAntiguedad + vPermanencia + vTitulo + vGrado + vCap + FIJO_DTO + FIJO_AC + FIJO_VALES + vSF;
-        const brutoTotal = baseRemunerativa + vGarantiaNRNB + FIJO_210_NRNB;
+        const baseRemunerativa = sueldoBasicoLiquidado + vZona + vRiesgo + vFalla + vMayor + vAntiguedad + vPermanencia + vTitulo + vGrado + vCap + FIJO_DTO + FIJO_AC + FIJO_VALES;
+        // Los bonos (Garantía Salarial y Bonito Consuelo) suman al bruto, pero no entran en la base de las retenciones
+        const brutoTotal = baseRemunerativa + vGarantiaNRNB + vSF + FIJO_210_NRNB;
 
         const dOS = baseRemunerativa * 0.03;
         
