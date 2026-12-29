@@ -639,14 +639,22 @@ location.assign('/buscar/?q=' + encodeURIComponent(q));   // página propia de r
         if (barra && !barra.contains(e.target) && !(e.target.closest && e.target.closest(LUPA))) cerrar();
     });
     window.addEventListener('keyup', e => { if (e.key === 'Escape') cerrar(); });
-})();</script><style>.hormi-pdf { height:500px; overflow-y:auto; background:#fff; -webkit-overflow-scrolling:touch; }
-.hormi-pdf canvas { display:block; width:100%; height:auto; border-bottom:4px solid #000; }
+})();</script><style>/* Saca las franjas negras de arriba y abajo: el margen del tema se sumaba al relleno de la caja */
+.visor-expediente .post__iframe { margin:0 !important; }
+
+.hormi-pdf { height:500px; overflow:auto; background:#fff; -webkit-overflow-scrolling:touch; }
+.hormi-pdf canvas { display:block; width:100%; max-width:none; height:auto; border-bottom:4px solid #000; }
+.hormi-pdf-barra { display:flex; align-items:center; justify-content:space-between; gap:4px; padding:0 0 10px; background:#000; color:#FAF6ED; font:500 0.85rem/1 'Inter',sans-serif; }
+.hormi-pdf-barra button { all:unset; box-sizing:border-box; min-width:44px; height:44px; text-align:center; font-size:1.3rem; line-height:44px; color:#FAF6ED; border:1px solid #A30000; border-radius:4px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.hormi-pdf-barra button:active, .hormi-pdf-barra button:focus-visible { background:#A30000; }
+.hormi-pdf-barra button:disabled { opacity:0.35; }
+.hormi-pdf-barra span { flex:1; text-align:center; white-space:nowrap; }
 .post__entry .hormi-pdf-pie, .hormi-pdf-pie { margin:0 !important; padding:12px 0 0 !important; text-align:center !important; font:500 0.85rem/1.3 'Inter',sans-serif !important; }
 .visor-expediente .hormi-pdf-pie a { color:#FAF6ED !important; text-decoration:underline !important; }</style><script>(function () {
-    const CARPETA = 'https://hormigue.ar/media/files/';     // donde se suben los dos archivos .mjs
-    const sinVisor = navigator.pdfViewerEnabled === false ||
-        (/Android/.test(navigator.userAgent) && !/Firefox/.test(navigator.userAgent));
-    if (!sinVisor) return;
+    const CARPETA = 'https://hormigue.ar/media/files/';     // donde están los dos archivos .mjs
+    const ZOOMS = [1, 1.5, 2, 3];
+    const sinVisor = navigator.pdfViewerEnabled === false || /Android/.test(navigator.userAgent);
+    const esPdf = url => /\.pdf$/i.test(url.split(/[?#]/)[0]);
 
     let motor;                                              // PDF.js se descarga una sola vez y solo si hace falta
     const cargarMotor = () => motor = motor || import(CARPETA + 'hormi-pdf-4.10.38.mjs').then(m => {
@@ -654,24 +662,30 @@ location.assign('/buscar/?q=' + encodeURIComponent(q));   // página propia de r
         return m;
     });
 
-    async function mostrar(hoja, url) {
+    async function mostrar(hoja, barra, url) {
         const m = await cargarMotor();
         const pdf = await m.getDocument({ url: url, isEvalSupported: false }).promise;
         const primera = (await pdf.getPage(1)).getViewport({ scale: 1 });
+        const hojas = [];
+        let zoom = 0;
         hoja.textContent = '';
 
-        /* Dibuja las páginas cercanas y borra las lejanas, para no llenar la memoria del celular */
-        const ojo = new IntersectionObserver(vistas => vistas.forEach(async v => {
-            const c = v.target;
-            c.cerca = v.isIntersecting;
-            if (!c.cerca) { if (c.tarea) c.tarea.cancel(); c.tarea = null; c.width = c.height = 0; return; }
+        const borrar = c => { if (c.tarea) c.tarea.cancel(); c.tarea = null; c.width = c.height = 0; };
+        const dibujar = async c => {
             const pagina = await pdf.getPage(c.numero);
             if (!c.cerca || c.tarea) return;
             const base = pagina.getViewport({ scale: 1 });
-            const vista = pagina.getViewport({ scale: hoja.clientWidth * Math.min(devicePixelRatio * 1.5, 4) / base.width });
+            const ancho = Math.min(c.clientWidth * Math.min(devicePixelRatio * 1.5, 4), 2400);
+            const vista = pagina.getViewport({ scale: ancho / base.width });
             c.width = vista.width; c.height = vista.height; c.style.aspectRatio = vista.width + '/' + vista.height;
             c.tarea = pagina.render({ canvasContext: c.getContext('2d'), viewport: vista });
             c.tarea.promise.catch(() => {});
+        };
+
+        /* Dibuja las páginas cercanas y borra las lejanas, para no llenar la memoria del celular */
+        const ojo = new IntersectionObserver(vistas => vistas.forEach(v => {
+            v.target.cerca = v.isIntersecting;
+            if (v.isIntersecting) dibujar(v.target); else borrar(v.target);
         }), { root: hoja, rootMargin: '600px 0px' });
 
         for (let n = 1; n <= pdf.numPages; n++) {
@@ -681,15 +695,62 @@ location.assign('/buscar/?q=' + encodeURIComponent(q));   // página propia de r
             c.style.aspectRatio = primera.width + '/' + primera.height;
             c.setAttribute('role', 'img');
             c.setAttribute('aria-label', 'Página ' + n + ' de ' + pdf.numPages);
+            hojas.push(c);
             hoja.append(c);
             ojo.observe(c);
         }
+
+        /* Controles: página anterior y siguiente, achicar y agrandar */
+        const [antes, despues, menos, mas] = barra.querySelectorAll('button');
+        const cuenta = barra.querySelector('span');
+        const tope = c => c.offsetTop - hojas[0].offsetTop;
+        const actual = () => {
+            if (hoja.scrollTop + hoja.clientHeight >= hoja.scrollHeight - 2 && hoja.scrollTop > 0) return hojas.length;
+            return hojas.filter(c => tope(c) <= hoja.scrollTop + hoja.clientHeight / 3).length || 1;
+        };
+        const actualizar = () => {
+            const n = actual();
+            cuenta.textContent = n + ' / ' + hojas.length;
+            antes.disabled = hoja.scrollTop <= 0;
+            despues.disabled = n === hojas.length;
+            menos.disabled = zoom === 0;
+            mas.disabled = zoom === ZOOMS.length - 1;
+        };
+        const irA = n => hoja.scrollTo({ top: tope(hojas[Math.max(1, Math.min(n, hojas.length)) - 1]), behavior: 'instant' });
+        const agrandar = paso => {
+            const y = hoja.scrollTop / hoja.scrollHeight, x = (hoja.scrollLeft + hoja.clientWidth / 2) / hoja.scrollWidth;
+            zoom = Math.max(0, Math.min(zoom + paso, ZOOMS.length - 1));
+            hojas.forEach(c => { c.style.width = ZOOMS[zoom] * 100 + '%'; });
+            hoja.scrollTo({ top: y * hoja.scrollHeight, left: x * hoja.scrollWidth - hoja.clientWidth / 2, behavior: 'instant' });
+            hojas.forEach(c => { if (c.cerca) { borrar(c); dibujar(c); } });
+            actualizar();
+        };
+        antes.onclick = () => irA(actual() - 1);
+        despues.onclick = () => irA(actual() + 1);
+        menos.onclick = () => agrandar(-1);
+        mas.onclick = () => agrandar(1);
+        hoja.addEventListener('scroll', actualizar, { passive: true });
+        actualizar();
+        barra.style.visibility = 'visible';
     }
 
     function preparar() {
         document.querySelectorAll('iframe[src]').forEach(marco => {
             const url = marco.src;
-            if (!/\.pdf$/i.test(url.split(/[?#]/)[0])) return;
+            if (!esPdf(url)) return;
+
+            /* Computadora: queda el visor del navegador, sin el panel de miniaturas abierto */
+            if (!sinVisor) {
+                if (!url.includes('#')) marco.src = url + '#pagemode=none&navpanes=0&zoom=page-width';
+                return;
+            }
+
+            const barra = document.createElement('div');
+            barra.className = 'hormi-pdf-barra';
+            barra.style.visibility = 'hidden';
+            barra.innerHTML = '<button type="button" aria-label="Página anterior">‹</button><button type="button" aria-label="Página siguiente">›</button>' +
+                '<span aria-live="polite"></span>' +
+                '<button type="button" aria-label="Achicar">−</button><button type="button" aria-label="Agrandar">+</button>';
             const hoja = document.createElement('div');
             hoja.className = 'hormi-pdf';
             hoja.textContent = 'Cargando el PDF…';
@@ -699,13 +760,17 @@ location.assign('/buscar/?q=' + encodeURIComponent(q));   // página propia de r
             enlace.href = url; enlace.target = '_blank'; enlace.rel = 'noopener';
             enlace.textContent = 'Abrir el PDF completo';
             pie.append(enlace);
-            (marco.closest('.post__iframe') || marco).replaceWith(hoja, pie);
+            (marco.closest('.post__iframe') || marco).replaceWith(barra, hoja, pie);
 
             /* Recién baja el PDF cuando el visor está por aparecer en pantalla */
             new IntersectionObserver((v, o) => {
                 if (!v.some(x => x.isIntersecting)) return;
                 o.disconnect();
-                mostrar(hoja, url).catch(() => { hoja.style.height = 'auto'; hoja.style.padding = '20px'; hoja.textContent = 'Este PDF no se puede mostrar acá. Usá el enlace de abajo.'; });
+                mostrar(hoja, barra, url).catch(() => {
+                    barra.remove();
+                    hoja.style.height = 'auto'; hoja.style.padding = '20px';
+                    hoja.textContent = 'Este PDF no se puede mostrar acá. Usá el enlace de abajo.';
+                });
             }, { rootMargin: '400px' }).observe(hoja);
         });
     }
