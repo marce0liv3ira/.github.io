@@ -158,6 +158,18 @@
             box-shadow: 0 0 8px #ff4d4d;
         }
 
+        /* --- TITULILLO QUE AGRUPA ÍTEMS (Suplementos) --- */
+        .hormi-titulillo {
+            margin-top: 5px;
+            padding: 8px 10px 2px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            color: #D4B0A7;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            line-height: 1.4;
+            letter-spacing: 0.5px;
+        }
+
         /* --- SWITCH SÍ/NO --- (pisa el estilo del tema, que oculta los checkbox) */
         .tacuru-calculadora input.hormi-switch {
             appearance: none;
@@ -443,25 +455,36 @@ article.post {
                             <input type="number" class="calc-input" id="inp-aumento" value="" step="0.01">
                         </div>
                         
+                        <!-- SUPLEMENTOS (CCT 366/06, art. 68) -->
+                        <div class="hormi-titulillo">Suplementos</div>
+
                         <!-- SWITCH ZONA DESFAVORABLE -->
-                        <div class="calc-row" style="margin-top: 5px; border-top: 1px solid rgba(255,255,255,0.3);">
-                            <label for="sel-zona">Zona Desfavorable*</label>
+                        <div class="calc-row">
+                            <label for="sel-zona">Zona Desfavorable</label>
                             <input type="checkbox" role="switch" class="hormi-switch" autocomplete="off" id="sel-zona">
                         </div>
 
-                        <!-- SWITCH RIESGO: 10% del básico de la categoría de revista. El * remite a la nota del pie -->
+                        <!-- SWITCH RIESGO: 10% del básico de la categoría de revista. -->
                         <div class="calc-row">
-                            <label for="sel-riesgo">Riesgo*</label>
+                            <label for="sel-riesgo">Riesgo</label>
                             <input type="checkbox" role="switch" class="hormi-switch" autocomplete="off" id="sel-riesgo">
                         </div>
 
                         <!-- SWITCH FALLA DE CAJA: 25% del básico de la categoría 7, sea cual sea la categoría (CCT 366/06, art. 70) -->
                         <div class="calc-row">
-                            <label for="sel-falla">Falla de Caja*</label>
+                            <label for="sel-falla">Falla de Caja</label>
                             <input type="checkbox" role="switch" class="hormi-switch" autocomplete="off" id="sel-falla">
                         </div>
 
-                        <div class="calc-row">
+                        <!-- MENÚ MAYOR RESPONSABILIDAD (art. 72): el script carga solo las categorías superiores a la elegida -->
+                        <div class="calc-row" style="gap: 8px;">
+                            <label for="sel-mayor">Mayor Responsabilidad</label>
+                            <select class="calc-select" id="sel-mayor" autocomplete="off">
+                                <option value="0" selected>No</option>
+                            </select>
+                        </div>
+
+                        <div class="calc-row" style="margin-top: 5px; border-top: 1px solid rgba(255,255,255,0.3);">
                             <label for="inp-antiguedad">Antigüedad (Años)</label>
                             <input type="number" class="calc-input" id="inp-antiguedad" value="" min="0" step="1">
                         </div>
@@ -522,7 +545,7 @@ article.post {
                             <span class="calc-value" id="out-dto">$ 90.00</span>
                         </div>
                         <div class="calc-row">
-                            <span class="label-out">120-ZONA*</span>
+                            <span class="label-out">120-ZONA</span>
                             <span class="calc-value" id="out-zona">$ 0.00</span>
                         </div>
                         <div class="calc-row">
@@ -562,12 +585,16 @@ article.post {
                             <span class="calc-value" id="out-norem">$ 0.00</span>
                         </div>
                         <div class="calc-row">
-                            <span class="label-out">RIESGO*</span>
+                            <span class="label-out">RIESGO</span>
                             <span class="calc-value" id="out-riesgo">$ 0.00</span>
                         </div>
                         <div class="calc-row">
-                            <span class="label-out">FALLA DE CAJA*</span>
+                            <span class="label-out">FALLA DE CAJA</span>
                             <span class="calc-value" id="out-falla">$ 0.00</span>
+                        </div>
+                        <div class="calc-row">
+                            <span class="label-out">MAYOR RESPONSAB.</span>
+                            <span class="calc-value" id="out-mayor">$ 0.00</span>
                         </div>
                         <div class="calc-row" style="color: #ffcccc;">
                             <span class="label-out">347-SF REM NB ND</span>
@@ -637,7 +664,7 @@ article.post {
                         <br>
                         <b style="color: #D4B0A7;">Fuentes:</b> CCT 366/06; Instructivo de Liquidación de octubre de 2026; Guías de Liquidación VVAA UUNN.<br>
 			<b style="color: #D4B0A7;">Dato coyuntural:</b> la Canasta de Consumos Mínimos estimada por <a href="https://www.instagram.com/ateindec/" target="_blank" rel="noopener noreferrer">ATE-Indec</a> para NEA (noviembre de 2026) es de <b style="color: #F0E2DD;">$2.737.581</b>.<br>La CCM indica el ingreso <em>mínimo</em>, no óptimo. Incluye bienes y servicios básicos no contemplados en indicadores clásicos.<br>La <a href="https://www.instagram.com/fresufederal/" target="_blank" rel="noopener noreferrer">Frente de Sindicatos Unidos (Fresu)</a> calculó para <b style="color: #F0E2DD;">noviembre de 2026</b> una <a href="https://mundogremial.com/segun-el-fresu-el-salario-minimo-deberia-ser-de-3-305-580-ocho-veces-mas-que-el-actual/" target="_blank" rel="noopener noreferrer">Canasta de Consumos Mínimos</a> de <b style="color: #F0E2DD;">$3.305.580</b> con los datos IPC e Indec.<br>
-                        <b style="color: #D4B0A7;">* Suplementos:</b> <a href="https://www.argentina.gob.ar/normativa/nacional/norma-115242/texto" target="_blank" rel="noopener noreferrer">CCT 366/06, art. 68</a>. No fue posible sumar «mayor responsabilidad».
+                        <b style="color: #D4B0A7;">Suplementos:</b> <a href="https://www.argentina.gob.ar/normativa/nacional/norma-115242/texto" target="_blank" rel="noopener noreferrer">CCT 366/06, art. 68</a>. «Mayor responsabilidad» se calcula solo sobre la diferencia entre los básicos de ambas categorías.
                     </div>
 
                     <div class="calc-footer-logo">
@@ -764,6 +791,8 @@ article.post {
 <!-- MOTOR LÓGICO DE LA CALCULADORA -->
 <script nonce="NDI3MjUyMjM3OCw5NTM2MjY2OTk=">
 document.addEventListener('DOMContentLoaded', function() {
+    // GRILLA SALARIAL: único lugar donde se cargan los básicos. Si hay aumento, se cambian solo estos siete valores
+    // y todo lo que depende de una categoría se recalcula (adicionales y suplementos).
     const basicosEscala = {
         1: 2666866.71, 2: 2222392.53, 3: 1849054.55, 4: 1537918.15, 
         5: 1280099.95,  6: 1066735.58,  7: 888955.72
@@ -793,8 +822,28 @@ document.addEventListener('DOMContentLoaded', function() {
         style: 'currency', currency: 'ARS', minimumFractionDigits: 2
     });
 
+    // Importes fijos: salen de las constantes de arriba, no del HTML
+    document.getElementById('out-dto').innerText = formatoArs.format(FIJO_DTO);
+    document.getElementById('out-ac').innerText = formatoArs.format(FIJO_AC);
+    document.getElementById('out-vales').innerText = formatoArs.format(FIJO_VALES);
+    document.getElementById('out-seg').innerText = formatoArs.format(FIJO_SEG_OBL);
+
+    // Mayor responsabilidad: arma el menú con las categorías superiores a la elegida (en la 1 no hay ninguna)
+    const selMayor = document.getElementById('sel-mayor');
+    let catDelMenu = null;
+    function armarMenuMayor(cat) {
+        if (cat === catDelMenu) return;
+        const elegida = parseInt(selMayor.value) || 0;
+        selMayor.length = 1; // deja solo «No»
+        for (let c = cat - 1; c >= 1; c--) selMayor.add(new Option('Categoría ' + c, c));
+        selMayor.value = elegida < cat ? elegida : 0; // conserva la elección si sigue siendo superior
+        selMayor.disabled = cat === 1;
+        catDelMenu = cat;
+    }
+
     function calcularSueldo() {
         const cat = parseInt(document.getElementById('sel-categoria').value);
+        armarMenuMayor(cat);
         
         const basicoBaseOficial = basicosEscala[cat];
         document.getElementById('out-basico-carga').innerText = formatoArs.format(basicoBaseOficial);
@@ -820,6 +869,8 @@ document.addEventListener('DOMContentLoaded', function() {
         const vRiesgo = percibeRiesgo ? (sueldoBasicoLiquidado * PCT_RIESGO) : 0;
         const percibeFalla = document.getElementById('sel-falla').checked;
         const vFalla = percibeFalla ? (basicosEscala[7] * factorAumento * PCT_FALLA_CAJA) : 0;
+        const catMayor = parseInt(selMayor.value) || 0;
+        const vMayor = catMayor ? ((basicosEscala[catMayor] - basicosEscala[cat]) * factorAumento) : 0;
         const vAntiguedad = sueldoBasicoLiquidado * (aniosAntiguedad * PCT_ANTIGUEDAD);
         
         const pctGradoReal = pctGradoCat[cat];
@@ -852,7 +903,7 @@ document.addEventListener('DOMContentLoaded', function() {
             vPermanencia = diferencia * coefPermanencia;
         }
 
-        const baseRemunerativa = sueldoBasicoLiquidado + vZona + vRiesgo + vFalla + vAntiguedad + vPermanencia + vTitulo + vGrado + vCap + FIJO_DTO + FIJO_AC + FIJO_VALES + vSF;
+        const baseRemunerativa = sueldoBasicoLiquidado + vZona + vRiesgo + vFalla + vMayor + vAntiguedad + vPermanencia + vTitulo + vGrado + vCap + FIJO_DTO + FIJO_AC + FIJO_VALES + vSF;
         const brutoTotal = baseRemunerativa + vGarantiaNRNB + FIJO_210_NRNB;
 
         const dOS = baseRemunerativa * 0.03;
@@ -870,6 +921,7 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('out-zona').innerText = formatoArs.format(vZona);
         document.getElementById('out-riesgo').innerText = formatoArs.format(vRiesgo);
         document.getElementById('out-falla').innerText = formatoArs.format(vFalla);
+        document.getElementById('out-mayor').innerText = formatoArs.format(vMayor);
         document.getElementById('out-antiguedad').innerText = formatoArs.format(vAntiguedad);
         document.getElementById('out-permanencia').innerText = formatoArs.format(vPermanencia);
         document.getElementById('out-titulo').innerText = formatoArs.format(vTitulo);
@@ -900,7 +952,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Al volver atrás, el navegador puede mostrar la página tal como quedó: apaga los switches y recalcula
     window.addEventListener('pageshow', function(e) {
-        if (e.persisted) document.querySelectorAll('.tacuru-calculadora .hormi-switch').forEach(sw => { sw.checked = false; });
+        if (e.persisted) {
+            document.querySelectorAll('.tacuru-calculadora .hormi-switch').forEach(sw => { sw.checked = false; });
+            selMayor.value = '0';
+        }
         calcularSueldo();
     });
 });
