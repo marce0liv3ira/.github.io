@@ -455,6 +455,12 @@ article.post {
                             <input type="checkbox" role="switch" class="hormi-switch" autocomplete="off" id="sel-riesgo">
                         </div>
 
+                        <!-- SWITCH FALLA DE CAJA: 25% del básico de la categoría 7, sea cual sea la categoría (CCT 366/06, art. 70) -->
+                        <div class="calc-row">
+                            <label for="sel-falla">Falla de Caja</label>
+                            <input type="checkbox" role="switch" class="hormi-switch" autocomplete="off" id="sel-falla">
+                        </div>
+
                         <div class="calc-row">
                             <label for="inp-antiguedad">Antigüedad (Años)</label>
                             <input type="number" class="calc-input" id="inp-antiguedad" value="" min="0" step="1">
@@ -559,6 +565,10 @@ article.post {
                             <span class="label-out">RIESGO*</span>
                             <span class="calc-value" id="out-riesgo">$ 0.00</span>
                         </div>
+                        <div class="calc-row">
+                            <span class="label-out">FALLA DE CAJA</span>
+                            <span class="calc-value" id="out-falla">$ 0.00</span>
+                        </div>
                         <div class="calc-row" style="color: #ffcccc;">
                             <span class="label-out">347-SF REM NB ND</span>
                             <span class="calc-value" id="out-sf">$ 0.00</span>
@@ -627,7 +637,9 @@ article.post {
                         <br>
                         <b style="color: #D4B0A7;">Fuentes:</b> CCT 366/06; Instructivo de Liquidación de octubre de 2026; Guías de Liquidación VVAA UUNN.<br>
 			<b style="color: #D4B0A7;">Dato coyuntural:</b> la Canasta de Consumos Mínimos estimada por <a href="https://www.instagram.com/ateindec/" target="_blank" rel="noopener noreferrer">ATE-Indec</a> para NEA (noviembre de 2026) es de <b style="color: #F0E2DD;">$2.737.581</b>.<br>La CCM indica el ingreso <em>mínimo</em>, no óptimo. Incluye bienes y servicios básicos no contemplados en indicadores clásicos.<br>La <a href="https://www.instagram.com/fresufederal/" target="_blank" rel="noopener noreferrer">Frente de Sindicatos Unidos (Fresu)</a> calculó para <b style="color: #F0E2DD;">noviembre de 2026</b> una <a href="https://mundogremial.com/segun-el-fresu-el-salario-minimo-deberia-ser-de-3-305-580-ocho-veces-mas-que-el-actual/" target="_blank" rel="noopener noreferrer">Canasta de Consumos Mínimos</a> de <b style="color: #F0E2DD;">$3.305.580</b> con los datos IPC e Indec.<br>
-                        <b style="color: #D4B0A7;">* Riesgo:</b> es el pago por tareas que podrían poner en peligro la salud o la integridad de quien trabaja. La fórmula (10% del básico de la categoría de revista) me la pasó un compa de Oberá. El <a href="https://www.argentina.gob.ar/normativa/nacional/norma-115242/texto" target="_blank" rel="noopener noreferrer">CCT 366/06 (art. 71)</a> fija ese 10% como tope.
+                        <b style="color: #D4B0A7;">* Riesgo:</b> es el pago por tareas que podrían poner en peligro la salud o la integridad de quien trabaja. La fórmula (10% del básico de la categoría de revista) me la pasó un compa de Oberá. El <a href="https://www.argentina.gob.ar/normativa/nacional/norma-115242/texto" target="_blank" rel="noopener noreferrer">CCT 366/06 (art. 71)</a> fija ese 10% como tope.<br>
+                        <b style="color: #D4B0A7;">Falla de caja:</b> 25% del básico de la categoría 7, para quienes manejan efectivo de forma regular y permanente (CCT 366/06, art. 70).<br>
+                        <b style="color: #D4B0A7;">Zona desfavorable:</b> 50% del básico, como en la UNaM (Decreto 2012/86). En otras universidades el porcentaje puede ser distinto.
                     </div>
 
                     <div class="calc-footer-logo">
@@ -771,6 +783,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const PCT_ZONA_BONO = 0.50;
     const PCT_RIESGO = 0.10; // Riesgo: 10% del básico de la categoría de revista
+    const PCT_FALLA_CAJA = 0.25; // Falla de caja: 25% del básico de la categoría 7
     const PCT_ANTIGUEDAD = 0.02; 
     const FIJO_DTO = 90.00;
     const FIJO_AC = 56.25;
@@ -807,6 +820,8 @@ document.addEventListener('DOMContentLoaded', function() {
         const vZona = percibeZona ? (sueldoBasicoLiquidado * PCT_ZONA_BONO) : 0;
         const percibeRiesgo = document.getElementById('sel-riesgo').checked;
         const vRiesgo = percibeRiesgo ? (sueldoBasicoLiquidado * PCT_RIESGO) : 0;
+        const percibeFalla = document.getElementById('sel-falla').checked;
+        const vFalla = percibeFalla ? (basicosEscala[7] * factorAumento * PCT_FALLA_CAJA) : 0;
         const vAntiguedad = sueldoBasicoLiquidado * (aniosAntiguedad * PCT_ANTIGUEDAD);
         
         const pctGradoReal = pctGradoCat[cat];
@@ -839,7 +854,7 @@ document.addEventListener('DOMContentLoaded', function() {
             vPermanencia = diferencia * coefPermanencia;
         }
 
-        const baseRemunerativa = sueldoBasicoLiquidado + vZona + vRiesgo + vAntiguedad + vPermanencia + vTitulo + vGrado + vCap + FIJO_DTO + FIJO_AC + FIJO_VALES + vSF;
+        const baseRemunerativa = sueldoBasicoLiquidado + vZona + vRiesgo + vFalla + vAntiguedad + vPermanencia + vTitulo + vGrado + vCap + FIJO_DTO + FIJO_AC + FIJO_VALES + vSF;
         const brutoTotal = baseRemunerativa + vGarantiaNRNB + FIJO_210_NRNB;
 
         const dOS = baseRemunerativa * 0.03;
@@ -856,6 +871,7 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('out-basico').innerText = formatoArs.format(sueldoBasicoLiquidado);
         document.getElementById('out-zona').innerText = formatoArs.format(vZona);
         document.getElementById('out-riesgo').innerText = formatoArs.format(vRiesgo);
+        document.getElementById('out-falla').innerText = formatoArs.format(vFalla);
         document.getElementById('out-antiguedad').innerText = formatoArs.format(vAntiguedad);
         document.getElementById('out-permanencia').innerText = formatoArs.format(vPermanencia);
         document.getElementById('out-titulo').innerText = formatoArs.format(vTitulo);
