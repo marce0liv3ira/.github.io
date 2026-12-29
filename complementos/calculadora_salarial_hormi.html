@@ -835,7 +835,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (cat === catDelMenu) return;
         const elegida = parseInt(selMayor.value) || 0;
         selMayor.length = 1; // deja solo «No»
-        for (let c = cat - 1; c >= 1; c--) selMayor.add(new Option('Categoría ' + c, c));
+        for (let c = cat - 1; c >= 1; c--) selMayor.add(new Option('Cat. ' + c, c));
         selMayor.value = elegida < cat ? elegida : 0; // conserva la elección si sigue siendo superior
         selMayor.disabled = cat === 1;
         catDelMenu = cat;
