@@ -13,12 +13,13 @@ button.anu-portada:hover { transform: scale(1.012); }
 .anu-portada img { display: block; width: 100%; height: 100%; opacity: 1 !important; margin: 0; border-radius: 0; }
 .anu-tapa { --tapa: 22rem; display: grid; margin-top: -15.4rem; }   /* el script afina este margen según el logo */
 .anu-tapa > * { grid-area: 1 / 1; }
-.anu-tapa .anu-titulo { align-self: end; justify-self: center; position: relative; z-index: 2; margin: 0 0 1.6rem !important; pointer-events: none; text-shadow: -2px -2px 0 #FFF, 2px -2px 0 #FFF, -2px 2px 0 #FFF, 2px 2px 0 #FFF, 0 -2px 0 #FFF, 0 2px 0 #FFF, -2px 0 0 #FFF, 2px 0 0 #FFF, 0 0 10px #FFF, 0 0 20px #FFF !important; }
+.anu-tapa .anu-titulo { align-self: end; justify-self: center; position: relative; z-index: 2; margin: 0 0 1.6rem !important; pointer-events: none; text-shadow: 6.0px 0.0px 0 #FFF, 5.7px 1.9px 0 #FFF, 4.9px 3.5px 0 #FFF, 3.5px 4.9px 0 #FFF, 1.9px 5.7px 0 #FFF, 0.0px 6.0px 0 #FFF, -1.9px 5.7px 0 #FFF, -3.5px 4.9px 0 #FFF, -4.9px 3.5px 0 #FFF, -5.7px 1.9px 0 #FFF, -6.0px 0.0px 0 #FFF, -5.7px -1.9px 0 #FFF, -4.9px -3.5px 0 #FFF, -3.5px -4.9px 0 #FFF, -1.9px -5.7px 0 #FFF, -0.0px -6.0px 0 #FFF, 1.9px -5.7px 0 #FFF, 3.5px -4.9px 0 #FFF, 4.9px -3.5px 0 #FFF, 5.7px -1.9px 0 #FFF, 3.3px 0.0px 0 #FFF, 2.7px 1.9px 0 #FFF, 1.0px 3.1px 0 #FFF, -1.0px 3.1px 0 #FFF, -2.7px 1.9px 0 #FFF, -3.3px 0.0px 0 #FFF, -2.7px -1.9px 0 #FFF, -1.0px -3.1px 0 #FFF, 1.0px -3.1px 0 #FFF, 2.7px -1.9px 0 #FFF, 0 0 14px rgba(0,0,0,.55) !important; }
 .anu-tapa + .anu-bajada { margin-top: 0 !important; padding-top: 1.9rem !important; }
 article.post:has(.anu-final) { position: relative; z-index: 6; }   /* el menú de compartir se abre por encima del boletín */
 .anu-final { --tapa: 22rem; position: relative; margin-bottom: 1.6rem; }
 .anu-final .anu-portada { margin-top: -9rem; }
 .anu-final .hormi-compartir { position: absolute; right: 0; bottom: -2rem; z-index: 3; }
+.anu-final .post__share-popup { width: max-content; white-space: nowrap; }   /* sin esto toma el ancho del botón y parte cada renglón */
 
 /* Presentación */
 .anu-titulo { color: #A30000 !important; text-shadow: 0 0 10px rgba(163,0,0,.3); }
@@ -173,7 +174,7 @@ article.post:has(.anu-final) { position: relative; z-index: 6; }   /* el menú d
 
 @media (max-width: 736px) {
   .anu-tapa { --tapa: min(88vw, 420px); margin-top: -6.3rem; }
-  .anu-tapa .anu-titulo { margin-bottom: 1rem !important; }
+  .anu-tapa .anu-titulo { font-size: 2.6rem !important; line-height: 1.1; margin-bottom: 1rem !important; text-shadow: 4.5px 0.0px 0 #FFF, 4.3px 1.4px 0 #FFF, 3.6px 2.6px 0 #FFF, 2.6px 3.6px 0 #FFF, 1.4px 4.3px 0 #FFF, 0.0px 4.5px 0 #FFF, -1.4px 4.3px 0 #FFF, -2.6px 3.6px 0 #FFF, -3.6px 2.6px 0 #FFF, -4.3px 1.4px 0 #FFF, -4.5px 0.0px 0 #FFF, -4.3px -1.4px 0 #FFF, -3.6px -2.6px 0 #FFF, -2.6px -3.6px 0 #FFF, -1.4px -4.3px 0 #FFF, -0.0px -4.5px 0 #FFF, 1.4px -4.3px 0 #FFF, 2.6px -3.6px 0 #FFF, 3.6px -2.6px 0 #FFF, 4.3px -1.4px 0 #FFF, 2.5px 0.0px 0 #FFF, 2.0px 1.5px 0 #FFF, 0.8px 2.4px 0 #FFF, -0.8px 2.4px 0 #FFF, -2.0px 1.5px 0 #FFF, -2.5px 0.0px 0 #FFF, -2.0px -1.5px 0 #FFF, -0.8px -2.4px 0 #FFF, 0.8px -2.4px 0 #FFF, 2.0px -1.5px 0 #FFF, 0 0 14px rgba(0,0,0,.55) !important; }
   .anu-tapa + .anu-bajada { padding-top: 1.5rem !important; }
   .anu-final { --tapa: min(100vw - 112px, 420px); }
   .anu-final .anu-portada { margin-top: -5.2rem; }
