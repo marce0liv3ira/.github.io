@@ -1,0 +1,245 @@
+/* ===== ANUARIO DE HORMIGUEAR: todo lleva el prefijo anu- ===== */
+#wrapper > .bg { background-image: url(https://hormigue.ar/assets/images/overlay.png), linear-gradient(0deg, rgba(0,0,0,.1), rgba(0,0,0,.1)), url(https://hormigue.ar/media/website/hormigas-negativas-rojo-3.png); }
+/* la foto de fondo se corre al bajar: se agranda lo justo para que no asome el azul oscuro de atrás */
+#wrapper > .bg:not(.fixed) { background-size: auto, auto, max(100%, calc(150vh + 540px)) auto; }
+main#main { background: none !important; overflow-x: clip; }
+article.post { background-color: #FAF6ED !important; border: 1px solid #A30000 !important; border-radius: 4px; padding: 2em; max-width: 1170px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box; }
+
+/* Portada: arriba asoma por fuera de la caja, por detrás del título, hasta casi tocar el logo; abajo, entre el boletín y los datos de autor */
+.anu-portada { all: unset; display: block; box-sizing: border-box; width: var(--tapa); aspect-ratio: 1; margin: 0 auto; position: relative; z-index: 1; box-shadow: 0 4px 22px rgba(0,0,0,.45); transition: transform .25s ease; }
+button.anu-portada { cursor: zoom-in; }
+button.anu-portada:hover { transform: scale(1.012); }
+.anu-portada:focus-visible { outline: 3px solid #FF2B2B; outline-offset: 3px; }
+.anu-portada img { display: block; width: 100%; height: 100%; opacity: 1 !important; margin: 0; border-radius: 0; }
+.anu-tapa { --tapa: 22rem; display: grid; margin-top: -15.4rem; }   /* el script afina este margen según el logo */
+.anu-tapa > * { grid-area: 1 / 1; }
+.anu-tapa .anu-titulo { align-self: end; justify-self: center; position: relative; z-index: 2; margin: 0 0 1.6rem !important; pointer-events: none; text-shadow: -2px -2px 0 #FFF, 2px -2px 0 #FFF, -2px 2px 0 #FFF, 2px 2px 0 #FFF, 0 -2px 0 #FFF, 0 2px 0 #FFF, -2px 0 0 #FFF, 2px 0 0 #FFF, 0 0 10px #FFF, 0 0 20px #FFF !important; }
+.anu-tapa + .anu-bajada { margin-top: 0 !important; padding-top: 1.9rem !important; }
+article.post:has(.anu-final) { position: relative; z-index: 6; }   /* el menú de compartir se abre por encima del boletín */
+.anu-final { --tapa: 22rem; position: relative; margin-bottom: 1.6rem; }
+.anu-final .anu-portada { margin-top: -9rem; }
+.anu-final .hormi-compartir { position: absolute; right: 0; bottom: -2rem; z-index: 3; }
+
+/* Presentación */
+.anu-titulo { color: #A30000 !important; text-shadow: 0 0 10px rgba(163,0,0,.3); }
+.anu-bajada { font-family: 'Inter', sans-serif; font-size: 1.15rem; font-weight: 500; line-height: 1.5; color: #3D2626; }
+.anu-intro p { font-family: 'Inter', sans-serif; font-size: 1.05rem; line-height: 1.6; color: #1A1A1A; border-left: 3px solid #A30000; padding-left: 15px; margin: 0 0 22px; text-align: left; }
+
+/* Caja del camino (ahuesada, borde neón negro) y caja del boletín (negra). Las dos, del ancho de la presentación */
+.anu-marco { width: 100% !important; max-width: 1170px !important; margin: 0 auto !important; padding: 0 !important; border: 0 !important; box-sizing: border-box; position: relative; z-index: 5; }
+.anu-panel { background: #000; border: 2px solid #A30000; border-radius: 4px; box-shadow: 0 0 10px #A30000; color: #FFF; box-sizing: border-box; margin: 30px 0 !important; position: relative; }
+.anu-panel-camino { background: rgba(250,246,237,.91); border-color: #000; box-shadow: 0 0 6px #000, 0 0 16px rgba(0,0,0,.85); color: #1A1A1A; z-index: 1; }
+.anu-panel-chico { max-width: 430px; margin: 34px auto !important; }
+.anu-cabecera { color: #A30000 !important; font: 700 2rem/1.2 'Inter', sans-serif; text-align: center; text-transform: uppercase; margin: 0 !important; padding: 26px 12px 4px !important; text-shadow: -1px -1px 0 #FFF, 1px -1px 0 #FFF, -1px 1px 0 #FFF, 1px 1px 0 #FFF, 0 0 7px #FFF, 0 0 14px rgba(255,255,255,.75) !important; }
+.anu-ayuda { font: 400 .85rem/1.5 'Almarai', sans-serif; color: #3D2626; text-align: center !important; margin: 8px 16px 0; }
+.anu-ayuda .anu-nota { color: #A30000; font-weight: 400; }
+.anu-tactil { display: none; }
+@media (hover: none) { .anu-tactil { display: inline; } .anu-raton { display: none; } }
+
+/* Camino. Sin JavaScript queda como una grilla; con JavaScript, el script ubica cada eslabón */
+.anu-camino { --n: 92px; --d: 118px; --m: 112px; position: relative; margin: 10px 0 30px; }
+.anu-camino ol { list-style: none; margin: 0; padding: 20px; display: flex; flex-wrap: wrap; gap: 26px; align-items: center; justify-content: center; }
+.anu-camino li { margin: 0; padding: 0; position: relative; }
+.anu-camino.anu-listo ol { display: block; padding: 0; }
+.anu-camino.anu-listo li { position: absolute; transform: translate(-50%, -50%); }
+.anu-camino.anu-listo li.anu-activo { transform: translate(calc(-50% + var(--centro, 0px)), -50%); }
+.anu-tropa { position: absolute; left: 0; top: 0; pointer-events: none; }
+.anu-hormigas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.anu-huella { fill: none; stroke: #A8452B; stroke-width: 22; stroke-linecap: round; }
+
+.anu-mes { width: var(--m); height: var(--m); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: #000; padding: 4px !important; border-radius: 50%; }
+.anu-mes h3 { font: 400 1.6rem/1 'Bebas Neue', 'Inter', sans-serif !important; letter-spacing: 1px; color: #FF2B2B !important; margin: 0 !important; text-transform: uppercase; }
+.anu-mes span { display: block; font: 400 .7rem/1.25 'Almarai', sans-serif; color: #C9C9C9; margin-top: 3px; max-width: 84%; }
+
+/* Eslabón */
+.anu-eslabon { display: block; width: var(--n); height: var(--n); border-radius: 50%; border: 2px solid #8E7171 !important; background: #FAF6ED; box-sizing: border-box; transition: transform .25s ease, opacity .25s ease; text-decoration: none !important; -webkit-tap-highlight-color: transparent; }
+.anu-eslabon img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; opacity: 1 !important; margin: 0; }
+.anu-destacado .anu-eslabon { width: var(--d); height: var(--d); border-color: #FF2B2B !important; box-shadow: 0 0 5px #FF2B2B, 0 0 14px rgba(255,43,43,.5); }
+.anu-eslabon:focus-visible { outline: 2px solid #000; outline-offset: 4px; }
+.anu-camino li.anu-activo { z-index: 20; }
+/* Velo negro con desenfoque leve: tapa toda la caja menos el eslabón elegido */
+.anu-velo { position: absolute; inset: 0; z-index: 10; background: rgba(0,0,0,.87); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s .25s; pointer-events: none; }
+.anu-mirando + .anu-velo { opacity: 1; visibility: visible; transition: opacity .25s ease; }
+.anu-activo .anu-eslabon { transform: scale(1.14); }
+
+/* Texto que flota sobre y bajo la imagen */
+.anu-arriba, .anu-abajo { position: absolute; left: 50%; width: 250px; transform: translateX(calc(-50% + var(--corre, 0px))); text-align: center; opacity: 0; visibility: hidden; transition: opacity .25s ease; pointer-events: none; text-shadow: 0 0 4px #000, 0 0 8px #000, 0 0 14px #000; }
+.anu-arriba { bottom: calc(100% + 14px); }
+.anu-abajo { top: calc(100% + 14px); font: 400 .88rem/1.45 'Almarai', sans-serif; color: #FAF6ED; }
+.anu-arriba time { display: block; font: 400 .74rem/1.4 'Almarai', sans-serif; color: #FF9A9A; }
+.anu-arriba .anu-nombre { display: block; font: 700 1.15rem/1.2 'Inter', sans-serif; color: #FFF; }
+.anu-activo .anu-arriba, .anu-activo .anu-abajo { opacity: 1; visibility: visible; }
+.anu-libro .anu-abajo { top: calc(100% + 24px); }
+.anu-ir { display: none; color: #FF6666; margin-top: 4px; }
+@media (hover: none) { .anu-ir { display: block; } }
+
+/* Ficha de las destacadas: todas del mismo tamaño y sin barra. El script achica la letra (--t) si el texto no entra */
+.anu-ficha { --alto: min(640px, 86vh); --alto: min(640px, 86dvh); --t: 1; width: min(1060px, 90vw); height: var(--alto); max-width: none; max-height: none; margin: auto !important; padding: 26px 38px 24px !important; border: 0; border-radius: 22px; background: radial-gradient(ellipse at center, rgba(250,246,237,.94) 40%, rgba(250,246,237,.72) 100%); -webkit-backdrop-filter: blur(14px) brightness(3.2); backdrop-filter: blur(14px) brightness(3.2); color: #1A1A1A; box-shadow: 0 0 34px 4px rgba(250,246,237,.28), 0 0 70px rgba(255,43,43,.28); overflow: hidden; box-sizing: border-box; }
+.anu-ficha[open] { display: flex; flex-direction: column; gap: 16px; animation: anu-abre .32s ease-out; }
+.anu-ficha:focus { outline: 0; }
+.anu-ficha::backdrop { background: rgba(0,0,0,.76); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+@keyframes anu-abre { from { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 0)) scale(.12); } }
+.anu-ficha-barra { flex: none; display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 12px; align-items: center; color: #3D2626; font: 400 .9rem/1.3 'Almarai', sans-serif; }
+.anu-cerrar { all: unset; box-sizing: border-box; width: 44px; height: 44px; margin-right: -12px; text-align: center; font: 400 1.8rem/44px 'Inter', sans-serif; color: #A30000; cursor: pointer; justify-self: end; }
+.anu-cerrar, .anu-cerrar:hover, .anu-cerrar:focus, .anu-cerrar:active { background: none !important; border: 0 !important; outline: 0 !important; box-shadow: none !important; }
+.anu-cerrar:hover, .anu-cerrar:focus-visible { color: #FF2B2B !important; text-shadow: 0 0 3px #000, 0 0 8px #000, 0 0 16px #000, 0 0 24px rgba(0,0,0,.75); }
+.anu-ficha h2 { font: 700 2rem/1.15 'Inter', sans-serif !important; color: #A30000 !important; text-align: center; margin: 0 !important; padding: 0 !important; letter-spacing: 0; text-transform: none; }
+.anu-ficha-cuerpo { flex: 1 1 0; min-height: 0; display: flex; gap: 32px; align-items: center; justify-content: center; overflow: hidden; margin: 0 -10px; padding: 0 10px; }
+.anu-ficha-cuerpo.anu-apretado { overflow-y: auto; align-items: flex-start; }   /* último recurso: letra muy agrandada desde el navegador */
+.anu-texto { flex: 1 1 0; min-width: 0; order: 1; }
+.anu-ficha .anu-texto p { font: 400 calc(1.08rem * var(--t))/1.45 'HerosCond', 'Archivo Narrow', sans-serif; color: #1A1A1A; margin: 0 0 calc(14px * var(--t)); text-align: left; }
+.anu-ficha blockquote { font: 500 calc(1rem * var(--t))/1.4 'Inter', sans-serif; font-style: normal; color: #A30000; border-left: 3px solid #A30000; margin: 0 0 calc(14px * var(--t)); padding: 1px 0 1px 14px; }
+.anu-ficha .anu-texto > :last-child { margin-bottom: 0; }
+.anu-ficha blockquote cite { display: block; font: 400 calc(.82rem * var(--t))/1.35 'Almarai', sans-serif; color: #3D2626; margin-top: 4px; }
+.anu-ficha p a, .anu-cierre a { color: #A30000 !important; border: 0 !important; text-decoration: none !important; font-weight: 700; }
+.anu-ficha p a:hover, .anu-cierre a:hover { color: #D62828 !important; }
+.anu-lado { flex: 0 0 23%; display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+.anu-der { order: 2; }
+.anu-foto { margin: 0; padding: 0; min-width: 0; }
+.anu-foto button { all: unset; display: block; width: 100%; box-sizing: border-box; cursor: zoom-in; border-radius: 6px; overflow: hidden; background: #FFF; box-shadow: 0 0 0 1px rgba(163,0,0,.7), 0 4px 14px rgba(0,0,0,.25); position: relative; rotate: -1.2deg; animation: anu-flota 6s ease-in-out infinite alternate; }
+.anu-der .anu-foto button { rotate: 1.2deg; animation-delay: -3s; }
+.anu-foto button:focus-visible { outline: 3px solid #FF2B2B; }
+@keyframes anu-flota { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
+.anu-foto img { display: block; width: 100%; height: auto; max-height: var(--im, 200px); object-fit: cover; object-position: top; opacity: 1 !important; margin: 0; border-radius: 0; }
+.anu-foto figcaption { font: 400 .74rem/1.3 'Almarai', sans-serif; color: #3D2626; margin: 8px 0 0; text-align: center; }
+.anu-foto .anu-play { cursor: pointer; }
+.anu-play::after { content: ""; position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: #A30000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/30px no-repeat; box-shadow: 0 0 10px rgba(0,0,0,.6); }
+.anu-play:hover::after { background-color: #D62828; }
+.anu-aviso { font: 400 1rem/1.5 'Almarai', sans-serif; color: #FAF6ED; padding: 14px; text-align: center; }
+.anu-aviso a { color: #FF9A9A !important; font-weight: 700; border: 0 !important; }
+.anu-pie { flex: none; display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 16px; align-items: end; }
+.anu-leer { grid-column: 2; }
+
+/* La risa: rincón inferior de las fichas y bloque del texto flotante */
+.anu-risa { grid-column: 3; justify-self: end; text-align: center; font: 400 .72rem/1.3 'Almarai', sans-serif; color: #3D2626; max-width: 360px; }
+.anu-ficha .anu-risa p { text-align: left; }
+.anu-risa b { display: block; font: 400 1.3rem/1.2 'Bebas Neue', 'Inter', sans-serif; letter-spacing: 1px; color: #A30000; }
+.anu-risa-tira { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 5px; }
+.anu-risa button { all: unset; display: block; position: relative; width: 46px; height: 46px; box-sizing: border-box; border: 1px solid #A30000; border-radius: 4px; overflow: hidden; cursor: zoom-in; }
+.anu-risa button:focus-visible { outline: 3px solid #FF2B2B; }
+.anu-risa button img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 1 !important; margin: 0; border-radius: 0; }
+.anu-ficha .anu-risa p { font: 400 calc(.86rem * var(--t))/1.35 'Almarai', sans-serif; color: #3D2626; margin: 2px 0 0; }
+.anu-gracia { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 10px -30px 0; }
+.anu-gracia img { width: 104px; height: 104px; object-fit: cover; object-position: top; border: 1px solid #A30000; opacity: 1 !important; margin: 0; border-radius: 0; rotate: -4deg; }
+.anu-gracia > :last-child:not(:first-child) img { rotate: 4deg; }
+.anu-gracia button { all: unset; display: block; position: relative; cursor: zoom-in; }
+.anu-gracia button.anu-play { cursor: pointer; }
+.anu-gracia button:focus-visible { outline: 2px solid #FFF; outline-offset: 3px; }
+.anu-gracia button img { display: block; transition: transform .2s ease; }
+.anu-gracia button:hover img { transform: scale(1.06); }
+.anu-activo .anu-con-risa { pointer-events: auto; }
+.anu-con-risa::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 16px; }   /* puente: el texto no se va al bajar el mouse */
+.anu-gracia .anu-play::after { width: 34px; height: 34px; margin: -17px 0 0 -17px; background-size: 20px; }
+.anu-gracia-t { font: 400 .78rem/1.25 'Almarai', sans-serif; color: #FAF6ED; }
+.anu-gracia-t b { display: block; white-space: nowrap; font: 400 1.55rem/1 'Bebas Neue', 'Inter', sans-serif; letter-spacing: 1px; color: #FF2B2B; }
+.anu-leer a { font: 400 1.15rem/1.2 'Bebas Neue', 'Inter', sans-serif; letter-spacing: 1.2px; color: #A30000 !important; border: 2px solid #A30000 !important; border-radius: 4px; padding: 10px 20px; text-decoration: none !important; text-transform: uppercase; transition: background-color .2s ease; }
+.anu-leer a:hover { background: #A30000; color: #FFF !important; }
+
+/* Ampliación de imágenes */
+.anu-lupa { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(0,0,0,.88); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); cursor: zoom-out; }
+.anu-lupa[open] { display: flex; align-items: center; justify-content: center; }
+.anu-lupa figure { margin: 0; padding: 0; text-align: center; max-width: 94vw; }
+.anu-lupa img { max-width: 94vw; max-height: 84vh; width: auto; height: auto; border-radius: 6px; background: #FFF; opacity: 1 !important; }
+.anu-lupa video { display: block; width: min(960px, 94vw); max-height: 82vh; background: #000; border-radius: 6px; cursor: auto; }
+.anu-lupa iframe { display: block; width: min(960px, 94vw, 142vh); aspect-ratio: 16/9; border: 0; border-radius: 6px; }
+.anu-lupa figcaption { font: 400 .85rem/1.4 'Almarai', sans-serif; color: #FAF6ED; margin-top: 10px; }
+.anu-lupa .anu-cerrar { position: fixed; top: 8px; right: 8px; margin: 0; color: #FFF; text-shadow: 0 0 6px #000; z-index: 1; }
+
+/* Libros en EPUB */
+.anu-libros { display: inline-block; background: #A30000; color: #FFF; border: 1px solid #FAF6ED; border-radius: 3px; padding: 3px 7px; font: 400 .66rem/1.2 'Almarai', sans-serif; text-align: center; text-shadow: none; }
+.anu-eslabon { position: relative; }
+.anu-eslabon .anu-libros { position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); white-space: nowrap; padding: 2px 7px; font-size: .62rem; border-radius: 9px; }
+.anu-libros b { color: #FFF !important; font: 700 1.2em/1 'Inter', Arial, sans-serif; }
+.anu-pie .anu-libros { grid-column: 1; grid-row: 1; justify-self: start; align-self: end; font-size: .78rem; padding: 6px 10px; }
+
+/* Capa de las hormigas que se escapan */
+.anu-fuera { position: absolute; left: 0; top: 0; width: 100%; height: 0; z-index: 50; overflow: hidden; pointer-events: none; contain: strict; transition: opacity .25s ease; }
+.anu-fuera canvas { position: absolute; left: 0; top: 0; visibility: hidden; will-change: transform; }
+.anu-fuera.anu-quietas { opacity: .25; }
+
+/* Boletín */
+.anu-boletin { display: table !important; width: 100%; border-collapse: collapse; margin: 0; }
+.anu-boletin tr { background: none !important; border: 0; border-bottom: 1px solid rgba(255,255,255,.12) !important; }
+.anu-boletin tr:last-child { border-bottom: 0 !important; }
+.anu-boletin th, .anu-boletin td { padding: 6px 14px !important; font: 400 .78rem/1.35 'Inter', sans-serif; text-align: left; vertical-align: middle !important; border: 0; }
+.anu-boletin th { color: #FFCCCC; font-weight: 500; width: 42%; }
+.anu-boletin td { color: #FFF; }
+.anu-panel-chico .anu-cabecera { font-size: 1.05rem !important; padding: 14px 10px 8px !important; }
+.anu-cierre { font: 400 .8rem/1.55 'Inter', sans-serif; color: #FAF6ED; padding: 12px 14px 14px; margin: 0; border-top: 2px solid #A30000; text-align: left; }
+
+.footer-bunker a, .footer-bunker a:hover { text-decoration: none !important; border-bottom: none !important; box-shadow: none !important; }
+.footer-bunker a img { opacity: .55; transition: opacity .2s ease; }
+.footer-bunker a:hover img { opacity: 1; }
+
+@media (max-width: 736px) {
+  .anu-tapa { --tapa: min(88vw, 420px); margin-top: -6.3rem; }
+  .anu-tapa .anu-titulo { margin-bottom: 1rem !important; }
+  .anu-tapa + .anu-bajada { padding-top: 1.5rem !important; }
+  .anu-final { --tapa: min(100vw - 112px, 420px); }
+  .anu-final .anu-portada { margin-top: -5.2rem; }
+  .anu-cabecera { font-size: 1.45rem; padding-top: 20px !important; }
+  .anu-camino { --n: 70px; --d: 88px; --m: 88px; margin-bottom: 20px; }
+  .anu-mes h3 { font-size: 1.2rem !important; letter-spacing: .5px; }
+  .anu-mes span { font-size: .6rem; }
+  .anu-camino.anu-listo li { transition: transform .28s ease; }
+  .anu-eslabon .anu-libros { font-size: .58rem; padding: 2px 6px; }
+  .anu-panel-chico { width: 88%; }
+  .anu-arriba, .anu-abajo { width: 230px; }
+  .anu-gracia { margin: 10px 0 0; gap: 6px; }
+  .anu-gracia img { width: 80px; height: 80px; }
+  .anu-ficha { --alto: min(700px, 86vh); --alto: min(700px, 86dvh); width: 92vw; padding: 14px 20px 20px !important; }
+  .anu-ficha[open] { gap: 10px; }
+  .anu-ficha-barra { grid-template-columns: 62px minmax(0,1fr) 44px; gap: 6px; font-size: .74rem; }
+  .anu-cerrar { width: 44px; }
+  .anu-ficha h2 { font-size: 1.25rem !important; }
+  /* las imágenes van en una fila arriba y el texto abajo */
+  .anu-ficha-cuerpo { flex-wrap: wrap; align-content: center; align-items: flex-start; gap: 14px 12px; }
+  .anu-lado { flex: var(--c) 1 0; flex-direction: row; gap: 12px; }
+  .anu-foto { flex: 1 1 0; }
+  .anu-foto img { height: calc(var(--alto) * .19 * var(--t)); max-height: none; }
+  .anu-foto figcaption { font-size: .64rem; margin-top: 6px; }
+  .anu-varias .anu-foto figcaption { display: none; }   /* con tres o más, el pie se lee al ampliar */
+  .anu-play::after { width: 38px; height: 38px; margin: -19px 0 0 -19px; background-size: 22px; }
+  .anu-texto { flex: 0 0 100%; order: 3; }
+  .anu-pie { grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 8px 14px; }
+  .anu-pie .anu-leer { grid-column: auto; }
+  .anu-pie .anu-libros { grid-column: auto; grid-row: auto; font-size: .7rem; }
+  .anu-leer { justify-self: center; }
+  .anu-leer:first-child, .anu-risa { grid-column: 1 / -1; justify-self: center; }
+  .anu-risa button { width: 38px; height: 38px; }
+  .anu-leer a { padding: 7px 18px; font-size: 1.05rem; display: inline-block; }
+}
+@media (max-width: 736px) and (max-height: 700px) {
+  .anu-ficha { --alto: 92vh; --alto: 92dvh; padding: 8px 18px 14px !important; }
+  .anu-ficha[open] { gap: 6px; }
+  .anu-foto figcaption { display: none; }
+  .anu-ficha-cuerpo { gap: 10px; }
+  .anu-risa button { width: 32px; height: 32px; }
+  .anu-foto img { height: calc(var(--alto) * .16 * var(--t)); }
+  .anu-leer a { padding: 5px 16px; font-size: 1rem; }
+}
+/* teléfono acostado: poca altura */
+@media (max-height: 500px) {
+  .anu-ficha { --alto: 92vh; --alto: 92dvh; width: 94vw; padding: 8px 24px 12px !important; }
+  .anu-ficha[open] { gap: 6px; }
+  .anu-ficha h2 { font-size: 1.2rem !important; }
+  .anu-ficha-cuerpo { gap: 22px; }
+  .anu-lado { flex-basis: 15%; gap: 8px; }
+  .anu-pie .anu-risa { max-width: none; display: flex; gap: 8px; align-items: center; }
+  .anu-pie .anu-risa button { width: 30px; height: 30px; }
+  .anu-pie .anu-risa b { flex: none; width: min-content; }
+  .anu-ficha .anu-ficha-barra { margin-bottom: -4px; }
+  .anu-ficha .anu-risa p { font-size: .66rem; }
+  .anu-foto figcaption { display: none; }
+  .anu-leer a { padding: 4px 16px; font-size: 1rem; display: inline-block; }
+}
+/* teléfonos y tabletas: menos trabajo para el procesador */
+@media (hover: none) {
+  .anu-foto button { animation: none; }
+  .anu-ficha[open] { animation: anu-asoma .2s ease-out; }
+}
+@keyframes anu-asoma { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .anu-foto button, .anu-ficha[open] { animation: none; }
+  .anu-eslabon { transition: none; }
+}
