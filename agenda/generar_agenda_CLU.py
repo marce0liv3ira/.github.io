@@ -238,6 +238,7 @@ HTML_TEMPLATE = """
     </div>
 
     <script>
+        document.addEventListener('contextmenu', e => e.preventDefault());
         function abrirVisor(rutaImagen) {{
             document.getElementById('visorFotos').style.display = 'block';
             document.getElementById('fotoAmpliada').src = rutaImagen;
