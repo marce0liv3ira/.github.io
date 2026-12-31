@@ -339,3 +339,8 @@
     if (quieto) addEventListener('scroll', function () { dibujar(0); }, { passive: true });
     else { soltarHormigas(); requestAnimationFrame(andar); }
 })();
+
+/* El tema (main.min.js) arma un botón MENÚ y un panel que en esta página quedan vacíos: se quitan */
+window.addEventListener('load', function () {
+    document.querySelectorAll('#navPanelToggle, #navPanel').forEach(function (e) { e.remove(); });
+});
