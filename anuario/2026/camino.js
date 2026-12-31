@@ -27,21 +27,32 @@
             /* en el teléfono, el eslabón elegido viene al centro para que el texto entre parejo */
             li.style.setProperty('--centro', (chico ? ancho / 2 - sitios[i].x : 0) + 'px');
         });
-        var d = 'M' + sitios[0].x + ' ' + sitios[0].y;
+        var d = 'M' + sitios[0].x + ' ' + sitios[0].y, x0 = sitios[0].x, y0 = sitios[0].y;
+        puntos = [[x0, y0]]; largo = 0;
+        /* un punto cada PASO px a lo largo de la curva. Se calcula acá: getPointAtLength recorre todo
+           el camino en cada consulta y trababa la página varios segundos */
+        function medir(a, x1, x2, b) {
+            for (var k = 1; k <= 100; k++) {
+                var t = k / 100, u = 1 - t, m = 3 * u * u * t, n = 3 * u * t * t;
+                var x = u * u * u * a.x + m * x1 + n * x2 + t * t * t * b.x, y = (u * u * u + m) * a.y + (n + t * t * t) * b.y;
+                var tramo = Math.hypot(x - x0, y - y0);
+                for (var s = puntos.length * PASO; s <= largo + tramo; s += PASO) { var q = (s - largo) / tramo; puntos.push([x0 + (x - x0) * q, y0 + (y - y0) * q]); }
+                largo += tramo; x0 = x; y0 = y;
+            }
+        }
         for (var i = 1; i < sitios.length; i++) {
             var a = sitios[i - 1], b = sitios[i], lado = a.f % 2 ? -1 : 1;
             if (a.f !== b.f) { /* curva de vuelta */
                 var panza = chico ? 62 : 170;
                 d += ' C' + (a.x + lado * panza) + ' ' + a.y + ' ' + (b.x + lado * panza) + ' ' + b.y + ' ' + b.x + ' ' + b.y;
+                medir(a, a.x + lado * panza, b.x + lado * panza, b);
             } else {
                 var tira = (b.x - a.x) * .45;
                 d += ' C' + (a.x + tira) + ' ' + a.y + ' ' + (b.x - tira) + ' ' + b.y + ' ' + b.x + ' ' + b.y;
+                medir(a, a.x + tira, b.x - tira, b);
             }
         }
         huella.setAttribute('d', d);
-        largo = huella.getTotalLength();
-        puntos = [];
-        for (var s = 0; s <= largo; s += PASO) { var p = huella.getPointAtLength(s); puntos.push([p.x, p.y]); }
         poblar();
     }
 
