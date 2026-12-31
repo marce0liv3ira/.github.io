@@ -1,5 +1,5 @@
 /* ===== ANUARIO DE HORMIGUEAR: todo lleva el prefijo anu- ===== */
-#wrapper > .bg { background-image: url(https://hormigue.ar/assets/images/overlay.png), linear-gradient(0deg, rgba(0,0,0,.1), rgba(0,0,0,.1)), url(https://hormigue.ar/media/website/hormigas-negativas-rojo-3.png); }
+#wrapper > .bg { background-image: url(https://hormigue.ar/assets/images/overlay.png), linear-gradient(0deg, rgba(0,0,0,.1), rgba(0,0,0,.1)), url(img/fondo-63f6528c.webp); }
 /* la foto de fondo se corre al bajar: se agranda lo justo para que no asome el azul oscuro de atrás */
 #wrapper > .bg:not(.fixed) { background-size: auto, auto, max(100%, calc(150vh + 540px)) auto; }
 #navPanelToggle, #navPanel { display: none !important; }   /* el menú del tema, acá vacío: camino.js además lo quita */
