@@ -103,7 +103,7 @@ footer p{max-width:56ch}footer ul{list-style:none;margin:0;padding:0;display:fle
 @media(max-width:640px){footer .w{grid-template-columns:1fr}}
 </style>
 <footer><div class="w">
-<section><h2>Cómo se hizo</h2><p>Las fuentes son dos: las publicaciones y las historias de Instagram del Comité, y los archivos de base, textos y videos, que editaron las comisiones. Los comunicados se reproducen completos, con una corrección ortográfica mínima.</p></section>
+<section><h2>Cómo se hizo</h2><p>Las fuentes son dos: las publicaciones y las historias de Instagram del Comité, y los archivos de base, textos y videos, que editaron las comisiones.</p></section>
 <section><h2>Historias destacadas</h2><ul>
 <li><a href="https://www.instagram.com/stories/highlights/18077262121609649/">2024</a></li><li><a href="https://www.instagram.com/stories/highlights/18318912667164580/">2025</a></li><li><a href="https://www.instagram.com/stories/highlights/18333642061116126/">Actividades</a></li><li><a href="https://www.instagram.com/stories/highlights/18056336926586777/">Lucha docente</a></li><li><a href="https://www.instagram.com/stories/highlights/17895389915994774/">Marcha universitaria</a></li><li><a href="https://www.instagram.com/stories/highlights/17963295872659136/">Paro nacional</a></li><li><a href="https://www.instagram.com/stories/highlights/18040647617581778/">Paro de 48 horas</a></li></ul>
 <p><a href="https://www.instagram.com/comitedelucha/">@comitedelucha en Instagram</a></p></section>
@@ -121,7 +121,7 @@ const ico=d=>{const b=el('span');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidd
 const bot=(c,t,d)=>{const b=el('button','bo '+c);b.type='button';b.setAttribute('aria-label',t);b.append(ico(d));return b};
 const IZ="M15 5l-7 7 7 7",DE="M9 5l7 7-7 7",AM="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7";
 const link=(t,u)=>{const a=el('a','',t);a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a};
-document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('dragstart',e=>e.target.closest('img,video')&&e.preventDefault());
+document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('copy',e=>e.preventDefault());document.addEventListener('dragstart',e=>e.target.closest('img,video')&&e.preventDefault());
 document.querySelectorAll('footer a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
 const main=$('#anios');main.textContent='';
 let abierto=null,anioOn=null,piezas=[],k=0;
