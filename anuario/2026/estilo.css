@@ -2,6 +2,7 @@
 #wrapper > .bg { background-image: url(https://hormigue.ar/assets/images/overlay.png), linear-gradient(0deg, rgba(0,0,0,.1), rgba(0,0,0,.1)), url(https://hormigue.ar/media/website/hormigas-negativas-rojo-3.png); }
 /* la foto de fondo se corre al bajar: se agranda lo justo para que no asome el azul oscuro de atrás */
 #wrapper > .bg:not(.fixed) { background-size: auto, auto, max(100%, calc(150vh + 540px)) auto; }
+#navPanelToggle, #navPanel { display: none !important; }   /* el menú del tema, acá vacío: camino.js además lo quita */
 main#main { background: none !important; overflow-x: clip; }
 article.post { background-color: #FAF6ED !important; border: 1px solid #A30000 !important; border-radius: 4px; padding: 2em; max-width: 1170px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box; }
 
