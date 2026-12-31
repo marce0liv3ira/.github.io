@@ -11,6 +11,27 @@
     },
     "items": [
         {
+            "id": "https://hormigue.ar/anuario-2026/",
+            "url": "https://hormigue.ar/anuario-2026/",
+            "title": "Anuario 2026",
+            "summary": "A las pocas horas de publicar El pesebre, la Cámara declaró abstracto el reclamo por la Ley de Financiamiento Universitario. El razonamiento es una delicia: si el Congreso aprobó un&hellip;",
+            "image": "https://hormigue.ar/media/posts/122/collage-anuario-hormiguear-liv.png",
+            "author": {
+                "name": "marce oliveira"
+            },
+            "tags": [
+                   "sindicalismo",
+                   "plastas",
+                   "oficialismo permanente",
+                   "libros",
+                   "comunicación",
+                   "Smaunam",
+                   "Ley de Financiamiento"
+            ],
+            "date_published": "2026-12-31T07:54:57-03:00",
+            "date_modified": "2026-12-31T08:20:43-03:00"
+        },
+        {
             "id": "https://hormigue.ar/pesebre/",
             "url": "https://hormigue.ar/pesebre/",
             "title": "El pesebre",
@@ -209,31 +230,6 @@
             ],
             "date_published": "2026-11-16T10:10:50-03:00",
             "date_modified": "2026-12-25T16:34:12-03:00"
-        },
-        {
-            "id": "https://hormigue.ar/minuta-y-reunion/",
-            "url": "https://hormigue.ar/minuta-y-reunion/",
-            "title": "Minuta y reunión",
-            "summary": "Comparto los informes y algunos comentarios sobre la última reunión de Apunam (5 de noviembre). Como siempre, los complemento con lecturas, observaciones y datos aportados verbalmente por compañeros delegados. No&hellip;",
-            "image": "https://hormigue.ar/media/posts/111/portada-hormiguear.jpg",
-            "author": {
-                "name": "marce oliveira"
-            },
-            "tags": [
-                   "sindicalismo",
-                   "risa",
-                   "plastas",
-                   "ombliguismo",
-                   "mersada",
-                   "laboral",
-                   "democracia",
-                   "comunicación",
-                   "canicheo",
-                   "Smaunam",
-                   "Ley de Financiamiento"
-            ],
-            "date_published": "2026-11-07T10:28:00-03:00",
-            "date_modified": "2026-12-26T16:33:45-03:00"
         }
     ]
 }

@@ -3,12 +3,37 @@
     <title>HORMIGUEAR</title>
     <link href="https://hormigue.ar/feed.xml" rel="self" />
     <link href="https://hormigue.ar" />
-    <updated>2026-12-30T06:10:01-03:00</updated>
+    <updated>2026-12-31T08:20:43-03:00</updated>
     <author>
         <name>marce oliveira</name>
     </author>
     <id>https://hormigue.ar</id>
 
+    <entry>
+        <title>Anuario 2026</title>
+        <author>
+            <name>marce oliveira</name>
+        </author>
+        <link href="https://hormigue.ar/anuario-2026/"/>
+        <id>https://hormigue.ar/anuario-2026/</id>
+        <media:content url="https://hormigue.ar/media/posts/122/collage-anuario-hormiguear-liv.png" medium="image" />
+            <category term="sindicalismo"/>
+            <category term="plastas"/>
+            <category term="oficialismo permanente"/>
+            <category term="libros"/>
+            <category term="comunicación"/>
+            <category term="Smaunam"/>
+            <category term="Ley de Financiamiento"/>
+
+        <updated>2026-12-31T07:54:57-03:00</updated>
+            <summary type="html">
+                <![CDATA[
+                        <img src="https://hormigue.ar/media/posts/122/collage-anuario-hormiguear-liv.png" alt="" />
+                    A las pocas horas de publicar El pesebre, la Cámara declaró abstracto el reclamo por la Ley de Financiamiento Universitario. El razonamiento es una delicia: si el Congreso aprobó un&hellip;
+                ]]>
+            </summary>
+        <content></content>
+    </entry>
     <entry>
         <title>El pesebre</title>
         <author>
@@ -241,35 +266,6 @@
                 <![CDATA[
                         <img src="https://hormigue.ar/media/posts/112/portada-concursantes-horm.png" alt="" />
                     Me detengo en el informe de la delegada de Enfermería sobre la reunión del 5 de noviembre entre los delegados y la comisión directiva de Apunam. Recomiendo su lectura porque&hellip;
-                ]]>
-            </summary>
-        <content></content>
-    </entry>
-    <entry>
-        <title>Minuta y reunión</title>
-        <author>
-            <name>marce oliveira</name>
-        </author>
-        <link href="https://hormigue.ar/minuta-y-reunion/"/>
-        <id>https://hormigue.ar/minuta-y-reunion/</id>
-        <media:content url="https://hormigue.ar/media/posts/111/portada-hormiguear.jpg" medium="image" />
-            <category term="sindicalismo"/>
-            <category term="risa"/>
-            <category term="plastas"/>
-            <category term="ombliguismo"/>
-            <category term="mersada"/>
-            <category term="laboral"/>
-            <category term="democracia"/>
-            <category term="comunicación"/>
-            <category term="canicheo"/>
-            <category term="Smaunam"/>
-            <category term="Ley de Financiamiento"/>
-
-        <updated>2026-11-07T10:28:00-03:00</updated>
-            <summary type="html">
-                <![CDATA[
-                        <img src="https://hormigue.ar/media/posts/111/portada-hormiguear.jpg" alt="Registro de reunión de Apunam entre Cuerpo de Delegados y CD, 5 de noviembre." />
-                    Comparto los informes y algunos comentarios sobre la última reunión de Apunam (5 de noviembre). Como siempre, los complemento con lecturas, observaciones y datos aportados verbalmente por compañeros delegados. No&hellip;
                 ]]>
             </summary>
         <content></content>
