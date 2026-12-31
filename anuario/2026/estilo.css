@@ -57,6 +57,14 @@ article.post:has(.anu-final) { position: relative; z-index: 6; }   /* el menú d
 .anu-eslabon { display: block; width: var(--n); height: var(--n); border-radius: 50%; border: 2px solid #8E7171 !important; background: #FAF6ED; box-sizing: border-box; transition: transform .25s ease, opacity .25s ease; text-decoration: none !important; -webkit-tap-highlight-color: transparent; }
 .anu-eslabon img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; opacity: 1 !important; margin: 0; }
 .anu-destacado .anu-eslabon { width: var(--d); height: var(--d); border-color: #FF2B2B !important; box-shadow: 0 0 5px #FF2B2B, 0 0 14px rgba(255,43,43,.5); }
+/* Destacada azul: nota de 2025 que anticipó un hecho de 2026. Neón más grueso que el rojo (4 px contra 2). Para volver atrás, borrar las reglas anu-anticipo y anu-de2025 */
+.anu-anticipo { --neon: #0A84FF; --neon-luz: rgba(10,132,255,.65); }
+.anu-anticipo .anu-eslabon { border: 4px solid var(--neon) !important; box-shadow: 0 0 7px 1px var(--neon), 0 0 22px 4px var(--neon-luz); }
+.anu-de2025 { position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); background: #0A4FA3; color: #FFF; border: 1px solid #FAF6ED; border-radius: 9px; padding: 2px 9px; font: 700 .68rem/1.2 'Almarai', sans-serif; text-shadow: none; }
+.anu-anticipo .anu-abajo { top: calc(100% + 24px); }
+.anu-anticipo .anu-arriba time, .anu-anticipo .anu-abajo b { color: #8CC8FF; }
+.anu-ficha.anu-ficha-anticipo { box-shadow: 0 0 0 4px #0A84FF, 0 0 34px 6px rgba(10,132,255,.65); }
+.anu-ficha-anticipo .anu-ficha-barra b, .anu-ficha-anticipo .anu-texto strong { color: #0A4FA3 !important; font-weight: 700 !important; }
 .anu-eslabon:focus-visible { outline: 2px solid #000; outline-offset: 4px; }
 .anu-camino li.anu-activo { z-index: 20; }
 /* Velo negro con desenfoque leve: tapa toda la caja menos el eslabón elegido */
