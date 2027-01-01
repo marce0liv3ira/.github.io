@@ -205,7 +205,7 @@ function ficha(h){
  (h.a||[]).forEach(([t,u])=>{const p=el('p','enl');p.append(link(t,u));f.append(p)});
  const T=(h.d||[]).map(z=>texto(...z));T.at(-1)?.classList.add('fin');f.append(...T);
  const L=h.e||[['perfil del Comité','https://www.instagram.com/comitedelucha/']],ig=L.filter(([,l])=>l.includes('instagram.com')),ot=L.filter(z=>!ig.includes(z));
- if(ig.length){const u=el('p','enl');if(ig.length===1&&h.e)u.append(link('Ver en Instagram',ig[0][1]));else{u.append('Ver en Instagram: ');ig.forEach(([t,l],i)=>{if(i)u.append(' · ');u.append(link(t,l))})}fila(f,h,u)}
+ if(ig.length){const u=el('p','enl');if(ig.length===1)u.append(link('Ver en Instagram',ig[0][1]));else{u.append('Ver en Instagram: ');ig.forEach(([t,l],i)=>{if(i)u.append(' · ');u.append(link(t,l))})}fila(f,h,u)}
  ot.forEach(([t,l])=>{const u=el('p','enl');u.append(link(t,l));if(ig.length||$('.comp',f))f.append(u);else fila(f,h,u)});
  return f}
 function cerrar(){callar();if(!abierto)return;abierto.classList.remove('on');$('button',abierto).setAttribute('aria-expanded','false');$('.fi',abierto)?.remove();abierto=null}
