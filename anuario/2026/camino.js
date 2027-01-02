@@ -223,7 +223,9 @@
         li.addEventListener('pointerleave', function (e) {
             if (e.pointerType !== 'mouse') return;
             if (frenado === li) frenado = null;
-            soltar();
+            /* si el texto tiene un enlace, da un respiro para llegar con el mouse */
+            if (li.querySelector('.anu-gracia a')) setTimeout(function () { if (activo === li && !li.matches(':hover')) soltar(); }, 400);
+            else soltar();
         });
         a.addEventListener('focus', function () { if (a.matches(':focus-visible') && frenado !== li) mirar(li); });
         li.addEventListener('focusout', function (e) { if (li.contains(e.relatedTarget) || document.querySelector('dialog[open]')) return; if (frenado === li) frenado = null; soltar(); });
