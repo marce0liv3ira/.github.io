@@ -767,6 +767,135 @@ location.assign('/buscar/?q=' + encodeURIComponent(q));   // página propia de r
         });
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', preparar); else preparar();
+})();</script><script>/* HORMI-COMPARTIR: va al final del código del pie (Footer) de Publii, después de los otros scripts.
+   1. /recursos/: un botón por título, con WhatsApp y Copiar; el enlace lleva la almohadilla de ese título.
+   2. Entradas: repite junto a la bajada el botón del pie, con sus mismas opciones.
+   Para volver atrás: borrar este bloque. */
+(function () {
+    const ENTRADAS = 'body.post-template';                          // dónde se repite el botón del pie
+    const EN_RECURSOS = /\/recursos\/(index\.html)?$/.test(location.pathname) && document.body.matches('.page-template');
+    const TITULOS = '.post__entry :is(h2, h3, h4)';
+    const SIN_BOTON = '.post__toc, .visor-expediente';              // la tabla de contenidos queda afuera
+
+    /* Un solo globo para toda la página: se arma al abrirlo y se muda al botón tocado */
+    const globo = document.createElement('span');
+    globo.className = 'post__share-popup is-visible';
+    let abierto = null;
+    const cerrar = () => {
+        if (!abierto) return;
+        abierto.setAttribute('aria-expanded', 'false');
+        globo.remove();
+        abierto = null;
+    };
+
+    function ponerBoton(destino, antesDe, clase, rotulo, llenar) {
+        const caja = document.createElement('span');
+        caja.className = 'hormi-compartir ' + clase;
+        caja.innerHTML = '<button type="button" class="post__share-button icon" aria-expanded="false"><i class="fas fa-share-alt"></i></button>';
+        const boton = caja.firstChild;
+        boton.setAttribute('aria-label', rotulo);
+        boton.addEventListener('click', () => {
+            const estaba = abierto === boton;
+            cerrar();
+            if (estaba) return;
+            globo.replaceChildren();
+            llenar(globo);
+            globo.classList.remove('hormi-abajo');
+            caja.append(globo);
+            abierto = boton;
+            boton.setAttribute('aria-expanded', 'true');
+            /* Centrado sobre el ícono, sin salirse de la pantalla */
+            const r = caja.getBoundingClientRect(), ancho = globo.offsetWidth;
+            const tope = document.documentElement.clientWidth - ancho - 10;
+            globo.style.left = Math.max(10, Math.min(r.left + r.width / 2 - ancho / 2, tope)) - r.left + 'px';
+            globo.classList.toggle('hormi-abajo', r.top - globo.offsetHeight < 60);
+        });
+        destino.insertBefore(caja, antesDe);
+        return caja;
+    }
+
+    /* Se cierra al tocar afuera o con Escape */
+    document.addEventListener('click', e => { if (abierto && !abierto.parentNode.contains(e.target)) cerrar(); }, true);
+    document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape' || !abierto) return;
+        abierto.focus();
+        cerrar();
+    });
+
+    function copiar(enlace, url) {
+        const icono = enlace.querySelector('i'), texto = enlace.querySelector('.label');
+        const avisar = (clase, aviso) => {
+            icono.className = 'fa-solid ' + clase;
+            texto.textContent = aviso;
+            setTimeout(() => { icono.className = 'fa-solid fa-link'; texto.textContent = 'Copiar'; }, 2000);
+        };
+        Promise.resolve().then(() => navigator.clipboard.writeText(url))
+            .then(() => avisar('fa-check', '¡Copiado!'), () => avisar('fa-link', 'No se pudo'));
+    }
+
+    /* 1. RECURSOS */
+    function recursos() {
+        const canonica = document.querySelector('link[rel="canonical"]');
+        const pagina = (canonica ? canonica.href : location.href).split('#')[0];
+        document.querySelectorAll(TITULOS).forEach(h => {
+            if (h.closest(SIN_BOTON)) return;
+            const copia = h.cloneNode(true);
+            copia.querySelectorAll('br').forEach(b => b.replaceWith(' '));
+            const titulo = copia.textContent.replace(/\s+/g, ' ').trim();
+            if (!titulo) return;
+
+            /* Título sin ancla: se le arma una con la misma regla que usa Publii */
+            if (!h.id) {
+                const base = titulo.toLowerCase().normalize('NFD').replace(/[^a-z0-9\s-]/g, '').trim().replace(/[\s-]+/g, '-') || 'titulo';
+                let id = base, n = 2;
+                while (document.getElementById(id)) id = base + '-' + n++;
+                h.id = id;
+                if (location.hash === '#' + id) h.scrollIntoView();
+            }
+            const url = pagina + '#' + h.id;
+            const caja = ponerBoton(h, h.querySelector(':scope > br, :scope > small'), 'hormi-compartir-titulo', 'Compartir: ' + titulo, g => {
+                g.innerHTML = '<a target="_blank" rel="nofollow noopener noreferrer" class="js-share icon brands fa-whatsapp"><span class="label">WhatsApp</span></a>' +
+                    '<a href="#" role="button" class="js-share icon"><i class="fa-solid fa-link"></i><span class="label">Copiar</span></a>';
+                g.firstChild.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(titulo + ' ' + url);
+                g.lastChild.addEventListener('click', e => { e.preventDefault(); copiar(e.currentTarget, url); });
+            });
+
+            /* Une el ícono a la última palabra, para que nunca quede solo en un renglón */
+            const previo = caja.previousSibling;
+            if (!previo || previo.nodeType !== Node.TEXT_NODE) return;
+            const corte = previo.data.search(/\S+\s*$/);
+            if (corte < 0) return;
+            const junto = document.createElement('span');
+            junto.className = 'hormi-compartir-junto';
+            caja.before(junto);
+            junto.append(previo.splitText(corte), caja);
+        });
+    }
+
+    /* 2. ENTRADAS: las opciones se copian del globo del pie al abrir, así siempre son las mismas */
+    function entradas() {
+        const bajada = document.querySelector('header.major > p.post__inner');
+        const pie = document.querySelector('.post__footer .js-post__share-popup');
+        if (!bajada || !pie) return;
+        bajada.classList.add('hormi-con-compartir');
+        ponerBoton(bajada, null, 'hormi-compartir-inicio', 'Compartir esta entrada', g => {
+            pie.querySelectorAll(':scope > a').forEach(original => {
+                const enlace = original.cloneNode(true);
+                enlace.addEventListener('click', e => {
+                    e.preventDefault();
+                    if (original.matches('.js-copy-url')) copiar(enlace, location.href);
+                    else { original.click(); cerrar(); }            // abre la misma ventana que el botón del pie
+                });
+                g.append(enlace);
+            });
+        });
+    }
+
+    const armar = () => {
+        if (EN_RECURSOS) recursos();
+        else if (document.querySelector(ENTRADAS)) entradas();
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', armar); else armar();
 })();</script><script type="module">import PhotoSwipeLightbox from "https://hormigue.ar/media/plugins/coreLightboxGallery/photoswipe-lightbox.esm.min.js";
 				 const galleries = document.querySelectorAll('.gallery');
 				 galleries.forEach(gallery => {
