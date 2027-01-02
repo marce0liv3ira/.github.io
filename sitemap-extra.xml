@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Páginas de hormigue.ar hechas fuera de Publii. Las de Publii van en sitemap.xml, que Publii rehace solo.
+     Para sumar una página, copiar una línea <url> con su dirección final (con la barra, si la lleva). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://hormigue.ar/anuario/2026/</loc></url>
+<url><loc>https://hormigue.ar/anuario/2025/</loc></url>
+<url><loc>https://hormigue.ar/CLU/cronologia/</loc></url>
+<url><loc>https://hormigue.ar/agenda/</loc></url>
+<url><loc>https://hormigue.ar/libroteca/</loc></url>
+<url><loc>https://hormigue.ar/complementos/calculadora_salarial_hormi.html</loc></url>
+<url><loc>https://hormigue.ar/complementos/tabla_compara_LFU_hormi.html</loc></url>
+</urlset>
